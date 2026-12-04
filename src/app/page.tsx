@@ -1,8 +1,9 @@
 import Image from "next/image";
-import Link from "next/link";
 import type { ReactNode } from "react";
 import { ContactImage } from "./_components/ContactImage";
+import { AppCta } from "./_components/AppCta";
 import { ContactForm } from "./_components/ContactForm";
+import { SiteFooter } from "./_components/SiteFooter";
 import { RecordPdfPreview } from "./_components/RecordPdfPreview";
 import { RecordSheetPreview } from "./_components/RecordSheetPreview";
 
@@ -62,6 +63,25 @@ const COMPANY_INFO: { label: string; value: ReactNode }[] = [
   },
 ];
 
+const PLANS = [
+  {
+    name: "基本機能",
+    price: "無料",
+    items: [
+      "24時間の生活記録",
+      "気分・疲労感グラフ",
+      "印刷プレビュー（SAMPLE透かし付き）",
+    ],
+    note: "登録後すぐにご利用いただけます。",
+  },
+  {
+    name: "プレミアムプラン",
+    price: "月額 500円（税込）",
+    items: ["提出用A4横PDFの透かし解除", "印刷機能"],
+    note: "いつでもアプリ内から簡単に解約できます。",
+  },
+];
+
 function IconBadge({ icon }: { icon: string }) {
   return (
     <span
@@ -100,17 +120,20 @@ export default function Home() {
           </p>
 
           <span className="mt-10 rounded-full bg-white/70 px-4 py-1 text-xs font-medium tracking-widest text-[#3E7A52] shadow-sm ring-1 ring-[#A8DAB5]">
-            UNDER CONSTRUCTION
+            正式リリース
           </span>
           <h1 className="mt-6 [word-break:auto-phrase] text-balance text-2xl font-semibold leading-relaxed sm:text-3xl lg:text-4xl">
-            現在、新しい生活記録Webアプリ『RePace』を開発中です
+            生活記録Webアプリ『RePace』
             <span className="block text-lg font-normal text-[#3E7A52] sm:text-xl">
-              （2026年冬・公開予定）
+              2026年12月5日 正式リリース（公開中）
             </span>
           </h1>
           <p className="mt-6 max-w-2xl text-pretty text-sm leading-loose text-[#2F3437]/80 sm:text-base">
             毎日5％刻みのグラフを手描きする負担、診察前にコンビニでコピーを取るストレスをゼロに。休職中の方の心に寄り添う、優しいデジタルツールをお届けします。
           </p>
+          <div className="mt-8">
+            <AppCta />
+          </div>
         </div>
       </header>
 
@@ -165,6 +188,41 @@ export default function Home() {
                 </li>
               );
             })}
+          </ul>
+          <div className="mt-10">
+            <AppCta />
+          </div>
+        </section>
+
+        {/* Pricing */}
+        <section
+          aria-labelledby="pricing-heading"
+          className="mx-auto max-w-3xl pb-16 pt-4"
+        >
+          <h2
+            id="pricing-heading"
+            className="text-center text-xl font-semibold tracking-wide sm:text-2xl"
+          >
+            料金プラン
+          </h2>
+          <ul className="mt-8 grid gap-6 sm:grid-cols-2">
+            {PLANS.map(({ name, price, items, note }) => (
+              <li
+                key={name}
+                className="rounded-3xl bg-white p-8 shadow-[0_8px_30px_-12px_rgba(62,122,82,0.35)] ring-1 ring-[#A8DAB5]/60"
+              >
+                <h3 className="text-sm font-semibold text-[#3E7A52]">{name}</h3>
+                <p className="mt-2 text-xl font-semibold">{price}</p>
+                <ul className="mt-4 list-disc space-y-1 pl-5 text-sm leading-relaxed text-[#2F3437]/80">
+                  {items.map((item) => (
+                    <li key={item}>{item}</li>
+                  ))}
+                </ul>
+                <p className="mt-4 text-xs leading-relaxed text-[#2F3437]/65">
+                  {note}
+                </p>
+              </li>
+            ))}
           </ul>
         </section>
 
@@ -230,15 +288,7 @@ export default function Home() {
         </section>
       </main>
 
-      <footer className="border-t border-[#A8DAB5]/60 px-6 py-8 text-center text-xs tracking-wider text-[#2F3437]/60">
-        <Link
-          href="/privacy"
-          className="underline underline-offset-4 hover:text-[#3E7A52]"
-        >
-          プライバシーポリシー
-        </Link>
-        <p className="mt-3">© 2026 FH WEB DESIGN. All rights reserved.</p>
-      </footer>
+      <SiteFooter />
     </div>
   );
 }

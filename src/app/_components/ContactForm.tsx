@@ -85,7 +85,7 @@ export function ContactForm() {
       <p className="text-xs leading-relaxed text-[#2F3437]/70">
         送信により、
         <Link
-          href="/privacy"
+          href="/privacy/contact"
           className="text-[#3E7A52] underline underline-offset-4"
         >
           プライバシーポリシー
