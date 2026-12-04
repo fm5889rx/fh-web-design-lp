@@ -1,6 +1,6 @@
 # FH WEB DESIGN 公式サイト
 
-屋号「FH WEB DESIGN」の公式サイトです（現在は『RePace』開発中の案内ページを公開中）。
+屋号「FH WEB DESIGN」の公式サイトです（『RePace』の公開ページと法務文書を掲載）。
 https://fh-web-design.com
 
 ## 技術スタック

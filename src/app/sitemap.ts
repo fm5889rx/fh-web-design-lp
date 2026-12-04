@@ -2,6 +2,11 @@ import type { MetadataRoute } from "next";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   return [
+    ...["terms", "tokushoho", "privacy/contact"].map((path) => ({
+      url: `https://fh-web-design.com/${path}`,
+      changeFrequency: "yearly" as const,
+      priority: 0.3,
+    })),
     {
       url: "https://fh-web-design.com/privacy",
       changeFrequency: "yearly",

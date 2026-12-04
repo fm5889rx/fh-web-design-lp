@@ -20,9 +20,9 @@ const josefin = Josefin_Sans({
 
 const SITE_URL = "https://fh-web-design.com";
 const SITE_NAME = "FH WEB DESIGN";
-const TITLE = "FH WEB DESIGN | RePace 開発中";
+const TITLE = "FH WEB DESIGN | 生活記録Webアプリ RePace";
 const DESCRIPTION =
-  "FH WEB DESIGN 公式サイト。週間行動＆気分記録アプリ『RePace』を開発中です。Webデザインからフロントエンド・バックエンド、インフラ構築までワンストップで対応します。";
+  "FH WEB DESIGN 公式サイト。週間行動＆気分記録アプリ『RePace』を2026年12月5日に正式リリースしました。Webデザインからフロントエンド・バックエンド、インフラ構築までワンストップで対応します。";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
