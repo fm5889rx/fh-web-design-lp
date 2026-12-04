@@ -1,13 +1,14 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "../_components/seo";
 import { TERMS_MARKDOWN } from "../../content/legal/terms";
 import { LegalDocument } from "../_components/LegalDocument";
 import { PageShell } from "../_components/PageShell";
 
-export const metadata: Metadata = {
-  title: "RePace 利用規約 | FH WEB DESIGN",
-  description: "RePace の利用条件をご案内します。",
-  alternates: { canonical: "/terms" },
-};
+export const metadata: Metadata = pageMetadata(
+  "/terms",
+  "利用規約｜生活記録Webアプリ RePace｜FH WEB DESIGN",
+  "生活記録Webアプリ「RePace」の利用条件、有料プランと解約についてご案内します。",
+);
 
 export default function Page() {
   return (

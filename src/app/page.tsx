@@ -1,11 +1,54 @@
+import type { Metadata } from "next";
 import Image from "next/image";
 import type { ReactNode } from "react";
 import { ContactImage } from "./_components/ContactImage";
 import { AppCta } from "./_components/AppCta";
 import { ContactForm } from "./_components/ContactForm";
 import { SiteFooter } from "./_components/SiteFooter";
+import { pageMetadata, SITE_NAME, SITE_URL } from "./_components/seo";
+import { APP_URL } from "./_components/links";
 import { RecordPdfPreview } from "./_components/RecordPdfPreview";
 import { RecordSheetPreview } from "./_components/RecordSheetPreview";
+
+const DESCRIPTION =
+  "休職中・リワーク通所中の方向けの生活記録Webアプリ「RePace（リペース）」。24時間の行動・気分・疲労感グラフをスマホのスライダーで直感入力し、診察用のA4横PDFを1クリックで作成。基本無料でお使いいただけます。";
+
+export const metadata: Metadata = pageMetadata(
+  "/",
+  "生活記録Webアプリ『RePace』｜休職・リワークの生活記録表をスマホ入力＆A4 PDF出力｜FH WEB DESIGN",
+  DESCRIPTION,
+);
+
+// 検索エンジン向けの構造化データ
+const JSON_LD = {
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  name: "RePace",
+  alternateName: "リペース",
+  description: DESCRIPTION,
+  url: APP_URL,
+  image: `${SITE_URL}/opengraph-image.png`,
+  applicationCategory: ["HealthApplication", "LifestyleApplication"],
+  operatingSystem: "Web",
+  inLanguage: "ja",
+  offers: [
+    { "@type": "Offer", name: "基本機能（無料）", price: "0", priceCurrency: "JPY" },
+    {
+      "@type": "Offer",
+      name: "プレミアムプラン（月額・税込）",
+      price: "500",
+      priceCurrency: "JPY",
+      priceSpecification: {
+        "@type": "UnitPriceSpecification",
+        price: "500",
+        priceCurrency: "JPY",
+        unitCode: "MON",
+        valueAddedTaxIncluded: true,
+      },
+    },
+  ],
+  publisher: { "@type": "Organization", name: SITE_NAME, url: SITE_URL },
+};
 
 type Feature = {
   icon: string;
@@ -96,6 +139,12 @@ function IconBadge({ icon }: { icon: string }) {
 export default function Home() {
   return (
     <div className="flex min-h-screen flex-col bg-[#FAFAFA] text-[#2F3437]">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(JSON_LD).replace(/</g, "\\u003c"),
+        }}
+      />
       {/* Hero */}
       <header className="relative overflow-hidden bg-gradient-to-b from-[#A8DAB5]/60 via-[#A8DAB5]/20 to-[#FAFAFA] px-6 pb-20 pt-12 text-center sm:pt-16">
         <div

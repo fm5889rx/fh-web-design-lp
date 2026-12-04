@@ -1,13 +1,14 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "../_components/seo";
 import { TOKUSHOHO_MARKDOWN } from "../../content/legal/tokushoho";
 import { LegalDocument } from "../_components/LegalDocument";
 import { PageShell } from "../_components/PageShell";
 
-export const metadata: Metadata = {
-  title: "特定商取引法に基づく表記 | FH WEB DESIGN",
-  description: "RePace の有料プランに関する、特定商取引法に基づく表記です。",
-  alternates: { canonical: "/tokushoho" },
-};
+export const metadata: Metadata = pageMetadata(
+  "/tokushoho",
+  "特定商取引法に基づく表記｜生活記録Webアプリ RePace｜FH WEB DESIGN",
+  "「RePace」プレミアムプランの販売価格、支払方法、解約条件など、特定商取引法に基づく表記です。",
+);
 
 export default function Page() {
   return (

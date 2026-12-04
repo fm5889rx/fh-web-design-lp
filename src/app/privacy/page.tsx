@@ -1,14 +1,15 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "../_components/seo";
 import Link from "next/link";
 import { PRIVACY_MARKDOWN } from "../../content/legal/privacy";
 import { LegalDocument } from "../_components/LegalDocument";
 import { PageShell } from "../_components/PageShell";
 
-export const metadata: Metadata = {
-  title: "プライバシーポリシー（RePace） | FH WEB DESIGN",
-  description: "RePace における利用者情報の取り扱いをご案内します。",
-  alternates: { canonical: "/privacy" },
-};
+export const metadata: Metadata = pageMetadata(
+  "/privacy",
+  "プライバシーポリシー｜生活記録Webアプリ RePace｜FH WEB DESIGN",
+  "生活記録Webアプリ「RePace」における利用者情報の取り扱いをご案内します。",
+);
 
 export default function Page() {
   return (
