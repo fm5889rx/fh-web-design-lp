@@ -1,10 +1,10 @@
-import { APP_LOGIN_URL, APP_URL } from "./links";
+import { APP_LOGIN_URL, APP_REGISTER_URL } from "./links";
 
 export function AppCta() {
   return (
     <div className="flex flex-col items-center gap-3">
       <a
-        href={APP_URL}
+        href={APP_REGISTER_URL}
         className="rounded-full bg-gradient-to-r from-[#3E7A52] to-[#5FAE7A] px-10 py-4 text-base font-semibold tracking-wide text-white shadow-md transition hover:opacity-90"
       >
         RePace を無料で始める
