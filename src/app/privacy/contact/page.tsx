@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "../../_components/seo";
 import { ContactImage } from "../../_components/ContactImage";
 import { PageShell } from "../../_components/PageShell";
 
-export const metadata: Metadata = {
-  title: "お問い合わせにおける個人情報の取り扱い | FH WEB DESIGN",
-  description: "FH WEB DESIGN における個人情報の取り扱いについてご案内します。",
-  alternates: { canonical: "/privacy/contact" },
-};
+export const metadata: Metadata = pageMetadata(
+  "/privacy/contact",
+  "お問い合わせにおける個人情報の取り扱い｜FH WEB DESIGN",
+  "FH WEB DESIGN のお問い合わせフォームにおける個人情報の取り扱いをご案内します。",
+);
 
 const SECTIONS = [
   {
