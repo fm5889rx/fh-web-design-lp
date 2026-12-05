@@ -125,6 +125,63 @@ const PLANS = [
   },
 ];
 
+// 入力画面の紹介（画像はアプリの見本データ）
+const INPUT_POINTS = [
+  {
+    device: "スマホ",
+    title: "つらい日は、触れるだけ",
+    items: [
+      "気分は数字を回すか、表情を選んで入力できます",
+      "疲労感は「元気の残量」をバッテリー型スライダーでなぞるだけです",
+      "よく使う行動はボタンで選べるので、文字入力を減らせます",
+      "1日1画面。左右のスワイプで日を移れます",
+    ],
+  },
+  {
+    device: "パソコン",
+    title: "1週間を見渡しながら、まとめて入力",
+    items: [
+      "週の記録表とグラフを見ながら、右側の欄で1日分を入力できます",
+      "似た日は「他の日からコピー」で手間を省けます",
+      "入力した内容は自動で保存されます",
+      "行動は15分刻みで選べ、日をまたぐ睡眠も記録できます",
+    ],
+  },
+];
+
+const SP_SCREENS = [
+  {
+    src: "/repace/input-sp-mood.png",
+    height: 1688,
+    alt: "RePaceのスマホ入力画面。朝の気分と1日の気分の選択、元気の残量のバッテリー型スライダー、行動の一覧",
+    caption: "気分と疲労感の入力",
+  },
+  {
+    src: "/repace/input-sp-activity.png",
+    height: 1330,
+    alt: "RePaceのスマホ入力画面。開始と終了の時刻を回して選び、よく使う行動のボタンから行動を追加する",
+    caption: "行動の追加",
+  },
+];
+
+function PointList({ point }: { point: (typeof INPUT_POINTS)[number] }) {
+  return (
+    <div>
+      <p className="text-xs font-semibold tracking-widest text-[#3E7A52]">
+        {point.device}
+      </p>
+      <h3 className="mt-1 text-base font-semibold leading-relaxed sm:text-lg">
+        {point.title}
+      </h3>
+      <ul className="mt-3 list-disc space-y-1 pl-5 text-sm leading-loose text-[#2F3437]/80">
+        {point.items.map((item) => (
+          <li key={item}>{item}</li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
 function IconBadge({ icon }: { icon: string }) {
   return (
     <span
@@ -240,6 +297,71 @@ export default function Home() {
           </ul>
           <div className="mt-10">
             <AppCta />
+          </div>
+        </section>
+
+        {/* Input screens */}
+        <section aria-labelledby="input-heading" className="pb-16 pt-4">
+          <h2
+            id="input-heading"
+            className="text-center text-xl font-semibold tracking-wide sm:text-2xl"
+          >
+            入力画面のイメージ
+          </h2>
+          <p className="mx-auto mt-4 max-w-2xl text-pretty text-sm leading-loose text-[#2F3437]/80">
+            体調や場所に合わせて、スマホでもパソコンでも同じ記録を入力できます。画像の記録内容は見本です。
+          </p>
+
+          <div className="mx-auto mt-10 grid max-w-4xl items-center gap-8 md:grid-cols-2">
+            <div className="grid grid-cols-2 items-start gap-4">
+              {SP_SCREENS.map(({ src, height, alt, caption }) => (
+                <figure key={src}>
+                  <a
+                    href={src}
+                    target="_blank"
+                    rel="noopener"
+                    className="block overflow-hidden rounded-2xl bg-white p-1.5 shadow-[0_8px_30px_-12px_rgba(62,122,82,0.35)] ring-1 ring-[#A8DAB5]/60"
+                  >
+                    <Image
+                      src={src}
+                      alt={alt}
+                      width={780}
+                      height={height}
+                      sizes="(min-width: 768px) 220px, 45vw"
+                      className="h-auto w-full rounded-xl"
+                    />
+                  </a>
+                  <figcaption className="mt-2 text-center text-xs text-[#2F3437]/65">
+                    {caption}
+                  </figcaption>
+                </figure>
+              ))}
+            </div>
+            <PointList point={INPUT_POINTS[0]} />
+          </div>
+
+          <div className="mx-auto mt-14 max-w-4xl">
+            <PointList point={INPUT_POINTS[1]} />
+            <figure className="mt-6">
+              <a
+                href="/repace/input-pc.png"
+                target="_blank"
+                rel="noopener"
+                className="block overflow-hidden rounded-2xl bg-white p-2 shadow-[0_8px_30px_-12px_rgba(62,122,82,0.35)] ring-1 ring-[#A8DAB5]/60 sm:p-4"
+              >
+                <Image
+                  src="/repace/input-pc.png"
+                  alt="RePaceのパソコン入力画面。左に1週間の記録表と気分・疲労感のグラフ、右に選んだ日の気分・食事・日記の入力欄"
+                  width={1800}
+                  height={1125}
+                  sizes="(min-width: 896px) 896px, 100vw"
+                  className="h-auto w-full"
+                />
+              </a>
+              <figcaption className="mt-3 text-center text-xs text-[#2F3437]/65">
+                パソコンの入力画面。画像を選ぶと拡大表示します。
+              </figcaption>
+            </figure>
           </div>
         </section>
 
