@@ -264,8 +264,8 @@ export default function Home() {
               <Image
                 src="/repace/print-sample.png"
                 alt="RePaceの生活記録表の印刷イメージ（SAMPLE透かし付き）。1週間の24時間の行動、1日の気分、睡眠時間、目標と出来事、食事、朝の気分と疲労感の折れ線グラフがA4横1枚に並ぶ"
-                width={1600}
-                height={1117}
+                width={1409}
+                height={983}
                 className="h-auto w-full"
               />
             </a>
@@ -276,9 +276,9 @@ export default function Home() {
             </figcaption>
           </figure>
           <ul className="mx-auto mt-6 max-w-2xl list-disc space-y-1 pl-5 text-sm leading-loose text-[#2F3437]/80">
-            <li>24時間の行動を時間軸に表示し、診察などの予定は色で区別します</li>
+            <li>24時間の行動を、1週間分まとめて時間軸に表示します</li>
             <li>1日の気分と睡眠時間を、日ごとに右側へ表示します</li>
-            <li>今週の目標、1日の出来事、食事の記録をまとめて確認できます</li>
+            <li>今週の目標、1日の出来事、食事の記録、気がついたことをまとめて確認できます</li>
             <li>朝の気分（○）と疲労感（△）の変化を、折れ線グラフで振り返れます</li>
           </ul>
         </section>
