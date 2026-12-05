@@ -243,6 +243,46 @@ export default function Home() {
           </div>
         </section>
 
+        {/* Print sample */}
+        <section aria-labelledby="print-heading" className="pb-16 pt-4">
+          <h2
+            id="print-heading"
+            className="text-center text-xl font-semibold tracking-wide sm:text-2xl"
+          >
+            印刷結果のイメージ
+          </h2>
+          <p className="mx-auto mt-4 max-w-2xl text-pretty text-sm leading-loose text-[#2F3437]/80">
+            スマホやパソコンで入力した1週間の記録が、A4横向き1枚の生活記録表にまとまります。診察やリワークの面談で、そのまま手渡せる形式です。
+          </p>
+          <figure className="mx-auto mt-8 max-w-4xl">
+            <a
+              href="/repace/print-sample.png"
+              target="_blank"
+              rel="noopener"
+              className="block overflow-hidden rounded-2xl bg-white p-2 shadow-[0_8px_30px_-12px_rgba(62,122,82,0.35)] ring-1 ring-[#A8DAB5]/60 sm:p-4"
+            >
+              <Image
+                src="/repace/print-sample.png"
+                alt="RePaceの生活記録表の印刷イメージ（SAMPLE透かし付き）。1週間の24時間の行動、1日の気分、睡眠時間、目標と出来事、食事、朝の気分と疲労感の折れ線グラフがA4横1枚に並ぶ"
+                width={1600}
+                height={1117}
+                className="h-auto w-full"
+              />
+            </a>
+            <figcaption className="mt-3 text-center text-xs leading-relaxed text-[#2F3437]/65">
+              無料版のプレビュー（SAMPLE透かし付き・記録内容は見本です）。画像を選ぶと拡大表示します。
+              <br />
+              プレミアムプランでは透かしなしで印刷・PDF保存できます。
+            </figcaption>
+          </figure>
+          <ul className="mx-auto mt-6 max-w-2xl list-disc space-y-1 pl-5 text-sm leading-loose text-[#2F3437]/80">
+            <li>24時間の行動を時間軸に表示し、診察などの予定は色で区別します</li>
+            <li>1日の気分と睡眠時間を、日ごとに右側へ表示します</li>
+            <li>今週の目標、1日の出来事、食事の記録をまとめて確認できます</li>
+            <li>朝の気分（○）と疲労感（△）の変化を、折れ線グラフで振り返れます</li>
+          </ul>
+        </section>
+
         {/* Pricing */}
         <section
           aria-labelledby="pricing-heading"
