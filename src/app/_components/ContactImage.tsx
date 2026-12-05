@@ -5,7 +5,7 @@ import Image from "next/image";
 // alt にも実際の文字列は入れない。
 const IMAGES = {
   mail: { src: "/contact/mail.png", width: 657, height: 73, alt: "メールアドレス（画像）", className: "h-[18px]" },
-  address: { src: "/contact/address.png", width: 176, height: 81, alt: "所在地（画像）", className: "h-5" },
+  address: { src: "/contact/address.png", width: 344, height: 81, alt: "所在地（画像）", className: "h-5" },
 } as const;
 
 export function ContactImage({ kind }: { kind: keyof typeof IMAGES }) {
