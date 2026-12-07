@@ -38,13 +38,6 @@ const JSON_LD = {
       name: "プレミアムプラン（月額・税込）",
       price: "500",
       priceCurrency: "JPY",
-      priceSpecification: {
-        "@type": "UnitPriceSpecification",
-        price: "500",
-        priceCurrency: "JPY",
-        unitCode: "MON",
-        valueAddedTaxIncluded: true,
-      },
     },
   ],
   publisher: { "@type": "Organization", name: SITE_NAME, url: SITE_URL },
