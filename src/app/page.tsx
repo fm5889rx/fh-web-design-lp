@@ -50,6 +50,53 @@ const JSON_LD = {
   publisher: { "@type": "Organization", name: SITE_NAME, url: SITE_URL },
 };
 
+// よくある質問（画面表示と FAQPage 構造化データで同じ内容を使う）
+const FAQS = [
+  {
+    question:
+      "病院やリワーク施設の「生活記録表」をスマホだけで作成・印刷できますか？",
+    answer:
+      "はい、可能です。RePace（リペース）は、心療内科・精神科の診察やリワークプログラムで提出する24時間の生活記録表を、スマホやパソコンから簡単に入力できるWebアプリです。1週間分の記録をA4横向き1枚のPDFに自動レイアウトするため、ご自宅のプリンターやコンビニのマルチコピー機でそのまま印刷して医師へ手渡せます。",
+  },
+  {
+    question:
+      "紙の生活リズム表（行動記録表）の手書きやExcel入力が続きません。無料でも使えますか？",
+    answer:
+      "はい、基本機能（24時間の行動記録、睡眠時間、気分・疲労感グラフの作成、SAMPLE透かし付きの印刷プレビュー）はすべて無料でご利用いただけます。毎日の手書きや表計算ソフトでのグラフ作成が負担になっている方でも、バッテリー型スライダーやボタン選択で無理なく生活リズムを記録できます。",
+  },
+  {
+    question: "5%刻みの「気分」と「疲労感」の折れ線グラフに対応していますか？",
+    answer:
+      "はい、リワークや医療機関でよく使われるフォーマットに合わせ、朝の気分（○）と疲労感（△）の推移を折れ線グラフで自動描画します。数字を選ぶだけでなく表情アイコンやスライダーで直感的に入力できるため、体調が優れない日でも負担になりません。",
+  },
+  {
+    question: "記録した生活リズムや体調のデータは安全に管理されますか？",
+    answer:
+      "はい。お預かりする生活記録や日記・診察メモなどの自由記述データは暗号化したうえで、日本国内（東京リージョン）のサーバーで厳重に保管しています。プライバシー保護を最優先に設計しております。",
+  },
+  {
+    question: "iPhone や Android でアプリのインストールは必要ですか？",
+    answer:
+      "いいえ、Webアプリのためストアからのダウンロードは不要です。Safari や Google Chrome などのブラウザからアクセスしてすぐにお使いいただけます。（※iPhoneでPDF印刷を行う際は、ホーム画面追加ではなく Safari ブラウザから直接開いてご利用ください。）",
+  },
+  {
+    question: "プレミアムプラン（月額500円）の解約はいつでもできますか？",
+    answer:
+      "はい、アプリ内の設定・プラン管理画面からいつでも簡単に解約手続きが可能です。次回更新日の前日までに解約すれば翌月以降の請求は発生せず、契約期間満了日までは引き続き透かしなしでPDF出力・印刷をご利用いただけます。",
+  },
+];
+
+const FAQ_JSON_LD = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  inLanguage: "ja",
+  mainEntity: FAQS.map(({ question, answer }) => ({
+    "@type": "Question",
+    name: question,
+    acceptedAnswer: { "@type": "Answer", text: answer },
+  })),
+};
+
 type Feature = {
   icon: string;
   title: string;
@@ -200,6 +247,12 @@ export default function Home() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{
           __html: JSON.stringify(JSON_LD).replace(/</g, "\\u003c"),
+        }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(FAQ_JSON_LD).replace(/</g, "\\u003c"),
         }}
       />
       {/* Hero */}
@@ -435,6 +488,43 @@ export default function Home() {
               </li>
             ))}
           </ul>
+        </section>
+
+        {/* FAQ */}
+        <section
+          aria-labelledby="faq-heading"
+          className="mx-auto max-w-3xl pb-16 pt-4"
+        >
+          <h2
+            id="faq-heading"
+            className="text-center text-xl font-semibold tracking-wide sm:text-2xl"
+          >
+            よくある質問
+          </h2>
+          <div className="mt-8 space-y-3">
+            {FAQS.map(({ question, answer }) => (
+              <details
+                key={question}
+                className="group rounded-2xl bg-white shadow-[0_8px_30px_-12px_rgba(62,122,82,0.35)] ring-1 ring-[#A8DAB5]/60"
+              >
+                <summary className="flex cursor-pointer list-none items-start gap-3 px-5 py-4 text-sm font-semibold leading-relaxed marker:hidden [&::-webkit-details-marker]:hidden sm:px-6 sm:text-base">
+                  <span aria-hidden className="text-[#3E7A52]">
+                    Q.
+                  </span>
+                  <span className="flex-1">{question}</span>
+                  <span
+                    aria-hidden
+                    className="text-[#3E7A52] transition group-open:rotate-45"
+                  >
+                    ＋
+                  </span>
+                </summary>
+                <p className="px-5 pb-5 pl-[3.25rem] pr-5 text-sm leading-loose text-[#2F3437]/85 sm:pr-6">
+                  {answer}
+                </p>
+              </details>
+            ))}
+          </div>
         </section>
 
         {/* About */}
