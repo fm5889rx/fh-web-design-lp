@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import Link from "next/link";
 import type { ReactNode } from "react";
 import { ContactImage } from "./_components/ContactImage";
 import { AppCta } from "./_components/AppCta";
@@ -518,6 +519,28 @@ export default function Home() {
               </details>
             ))}
           </div>
+        </section>
+
+        {/* Story */}
+        <section
+          aria-labelledby="story-heading"
+          className="mx-auto max-w-3xl pb-16 text-center"
+        >
+          <h2
+            id="story-heading"
+            className="text-xl font-semibold tracking-wide sm:text-2xl"
+          >
+            開発の背景
+          </h2>
+          <p className="mt-6 text-pretty text-sm leading-loose text-[#2F3437]/85 sm:text-base">
+            リワークで手書きの生活記録表をつけていた当事者が、なぜRePaceを作ったのか。開発のきっかけと、あえて作らなかった機能についてご紹介します。
+          </p>
+          <Link
+            href="/story"
+            className="mt-4 inline-block text-sm font-medium text-[#3E7A52] underline underline-offset-4"
+          >
+            開発の背景を読む →
+          </Link>
         </section>
 
         {/* About */}
