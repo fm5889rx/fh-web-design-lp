@@ -14,6 +14,11 @@ export function SiteFooter() {
             </a>
           </li>
           <li>
+            <Link href="/story" className={LINK_CLASS}>
+              開発の背景
+            </Link>
+          </li>
+          <li>
             <Link href="/terms" className={LINK_CLASS}>
               利用規約
             </Link>

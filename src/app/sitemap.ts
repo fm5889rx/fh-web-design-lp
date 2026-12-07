@@ -8,6 +8,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.3,
     })),
     {
+      url: "https://fh-web-design.com/story",
+      changeFrequency: "yearly",
+      priority: 0.6,
+    },
+    {
       url: "https://fh-web-design.com/privacy",
       changeFrequency: "yearly",
       priority: 0.3,
