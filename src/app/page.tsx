@@ -36,8 +36,14 @@ const JSON_LD = {
     { "@type": "Offer", name: "基本機能（無料）", price: "0", priceCurrency: "JPY" },
     {
       "@type": "Offer",
-      name: "プレミアムプラン（月額・税込）",
+      name: "通常プラン（月額・税込）",
       price: "500",
+      priceCurrency: "JPY",
+    },
+    {
+      "@type": "Offer",
+      name: "プレミアムプラン（年額・税込）",
+      price: "5000",
       priceCurrency: "JPY",
     },
   ],
@@ -74,9 +80,14 @@ const FAQS = [
       "いいえ、Webアプリのためストアからのダウンロードは不要です。Safari や Google Chrome などのブラウザからアクセスしてすぐにお使いいただけます。（※iPhoneでPDF印刷を行う際は、ホーム画面追加ではなく Safari ブラウザから直接開いてご利用ください。）",
   },
   {
-    question: "プレミアムプラン（月額500円）の解約はいつでもできますか？",
+    question: "通常プランとプレミアムプランの違いは何ですか？",
     answer:
-      "はい、アプリ内の設定・プラン管理画面からいつでも簡単に解約手続きが可能です。次回更新日の前日までに解約すれば翌月以降の請求は発生せず、契約期間満了日までは引き続き透かしなしでPDF出力・印刷をご利用いただけます。",
+      "使える機能は同じで、お支払いの周期だけが違います。通常プランは月額500円（税込）で1ヶ月ごと、プレミアムプランは年額5,000円（税込）で1年ごとに自動更新されます。プレミアムプランは1ヶ月あたり約417円で、月額で1年続けるより2ヶ月分お得です。",
+  },
+  {
+    question: "有料プランの解約はいつでもできますか？",
+    answer:
+      "はい、アプリ内の設定・プラン管理画面からいつでも簡単に解約手続きが可能です。次回更新日の前日までに解約すれば次回以降の請求は発生せず、契約期間満了日までは引き続き透かしなしでPDF出力・印刷をご利用いただけます。",
   },
 ];
 
@@ -159,10 +170,17 @@ const PLANS = [
     note: "登録後すぐにご利用いただけます。",
   },
   {
-    name: "プレミアムプラン",
+    name: "通常プラン",
     price: "月額 500円（税込）",
     items: ["提出用A4横PDFの透かし解除", "印刷機能"],
-    note: "いつでもアプリ内から簡単に解約できます。",
+    note: "1ヶ月ごとの自動更新。いつでもアプリ内から簡単に解約できます。",
+  },
+  {
+    name: "プレミアムプラン",
+    badge: "おすすめ・2ヶ月分お得",
+    price: "年額 5,000円（税込）",
+    items: ["提出用A4横PDFの透かし解除", "印刷機能"],
+    note: "1ヶ月あたり約417円。1年ごとの自動更新。いつでもアプリ内から簡単に解約できます。",
   },
 ];
 
@@ -441,7 +459,7 @@ export default function Home() {
             <figcaption className="mt-3 text-center text-xs leading-relaxed text-[#2F3437]/65">
               無料版のプレビュー（SAMPLE透かし付き・記録内容は見本です）。画像を選ぶと拡大表示します。
               <br />
-              プレミアムプランでは透かしなしで印刷・PDF保存できます。
+              有料プラン（通常プラン・プレミアムプラン）では透かしなしで印刷・PDF保存できます。
             </figcaption>
           </figure>
           <ul className="mx-auto mt-6 max-w-2xl list-disc space-y-1 pl-5 text-sm leading-loose text-[#2F3437]/80">
@@ -455,7 +473,7 @@ export default function Home() {
         {/* Pricing */}
         <section
           aria-labelledby="pricing-heading"
-          className="mx-auto max-w-3xl pb-16 pt-4"
+          className="mx-auto max-w-5xl pb-16 pt-4"
         >
           <h2
             id="pricing-heading"
@@ -463,12 +481,19 @@ export default function Home() {
           >
             料金プラン
           </h2>
-          <ul className="mt-8 grid gap-6 sm:grid-cols-2">
-            {PLANS.map(({ name, price, items, note }) => (
+          <ul className="mt-8 grid gap-6 md:grid-cols-3">
+            {PLANS.map(({ name, badge, price, items, note }) => (
               <li
                 key={name}
-                className="rounded-3xl bg-white p-8 shadow-[0_8px_30px_-12px_rgba(62,122,82,0.35)] ring-1 ring-[#A8DAB5]/60"
+                className={`rounded-3xl bg-white p-8 shadow-[0_8px_30px_-12px_rgba(62,122,82,0.35)] ${
+                  badge ? "ring-2 ring-[#3E7A52]" : "ring-1 ring-[#A8DAB5]/60"
+                }`}
               >
+                {badge && (
+                  <p className="mb-2 inline-block rounded-full bg-[#3E7A52] px-3 py-0.5 text-xs font-semibold text-white">
+                    {badge}
+                  </p>
+                )}
                 <h3 className="text-sm font-semibold text-[#3E7A52]">{name}</h3>
                 <p className="mt-2 text-xl font-semibold">{price}</p>
                 <ul className="mt-4 list-disc space-y-1 pl-5 text-sm leading-relaxed text-[#2F3437]/80">
