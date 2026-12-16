@@ -560,7 +560,7 @@ export default function RePacePage() {
         </p>
       </main>
 
-      <SiteFooter />
+      <SiteFooter section="repace" />
     </div>
   );
 }

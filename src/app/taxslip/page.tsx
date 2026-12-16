@@ -15,6 +15,7 @@ export const metadata: Metadata = pageMetadata(
   "/taxslip",
   "TaxSlip（タックススリップ）｜源泉徴収の計算と納付書転記用の控えを作成｜FH WEB DESIGN",
   DESCRIPTION,
+  { withImage: false },
 );
 
 const STRENGTHS = [
@@ -263,7 +264,7 @@ export default function TaxSlipPage() {
         </div>
       </main>
 
-      <SiteFooter />
+      <SiteFooter section="taxslip" />
     </div>
   );
 }
