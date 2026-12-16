@@ -11,6 +11,7 @@ const LINKS = {
     { href: "/taxslip", label: "TaxSlip" },
   ],
   repace: [
+    { href: "/", label: "トップページ" },
     { href: APP_URL, label: "RePace アプリを開く" },
     { href: "/story", label: "開発の背景" },
     { href: "/terms", label: "利用規約" },
