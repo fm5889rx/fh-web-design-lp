@@ -57,19 +57,19 @@ const PRODUCTS = [
 
 const STRENGTHS = [
   {
+    title: "AIを駆使した一気通貫開発",
+    description:
+      "企画、デザイン、実装、インフラ構築、公開後の改善まで一貫して対応します。AIの高速な実装力に、人間の実務知見、自動テスト（E2E・ユニットテスト）、堅牢なセキュリティ設計を組み合わせ、スピードと高い品質・安全性を両立しています。",
+  },
+  {
     title: "実務・実体験に基づく課題解決",
     description:
-      "手書きの生活記録表、納付書への転記。自分たちが実際に向き合ってきた手間を出発点に、現場で迷わず使える形へ落とし込みます。",
+      "手書きの生活記録表、納付書への転記。自分たちが実際に向き合ってきた手間を出発点に、何を作り、何を作らないかは人間が判断して、現場で迷わず使える形へ落とし込みます。",
   },
   {
     title: "国内リージョンでのデータ保管と堅牢なセキュリティ",
     description:
       "お預かりするデータは日本国内のリージョンにあるサーバーで保管し、通信の暗号化やアクセス権限の制限などの安全管理措置を講じています。",
-  },
-  {
-    title: "企画〜運用まで一貫対応",
-    description:
-      "企画、デザイン、フロントエンド・バックエンドの実装、インフラ構築、公開後の改善までをワンストップで対応します。",
   },
 ];
 
@@ -105,12 +105,15 @@ export default function Home() {
             priority
             className="h-auto w-48 mix-blend-multiply sm:w-60"
           />
-          <h1 className="mt-8 [word-break:auto-phrase] text-balance text-2xl font-semibold leading-relaxed sm:text-3xl lg:text-4xl lg:leading-relaxed">
+          <p className="mt-8 rounded-full bg-white px-4 py-1.5 text-xs font-semibold tracking-widest text-slate-700 shadow-sm ring-1 ring-slate-200 sm:text-sm">
+            AIを駆使した一気通貫開発
+          </p>
+          <h1 className="mt-5 [word-break:auto-phrase] text-balance text-2xl font-semibold leading-relaxed sm:text-3xl lg:text-4xl lg:leading-relaxed">
             実体験から生まれた、本当に使いやすいWebアプリケーションを。
           </h1>
           <p className="mt-6 max-w-2xl text-pretty text-sm leading-loose text-slate-600 sm:text-base">
             FH WEB DESIGN
-            は、日々の暮らしや仕事の中で実際に感じた「困った」を、Webアプリで解決する開発事務所です。機能を増やすことよりも、はじめての方が迷わず、長く安心して使えることを大切にしています。
+            は、日々の暮らしや仕事の中で実際に感じた「困った」を、Webアプリで解決する開発事務所です。AIの高速な実装力と、人間の実務知見・自動テスト（E2E／ユニットテスト）・堅牢なセキュリティ設計を組み合わせ、企画から運用まで、スピードと高い品質・安全性を両立して開発しています。
           </p>
         </div>
       </header>
