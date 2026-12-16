@@ -94,7 +94,7 @@ function Cta() {
     </a>
   ) : (
     <Link href="/#contact" className={BUTTON_CLASS}>
-      <span className="text-base tabular-nums">2027年1月22日 正式公開予定</span>
+      <span className="text-base tabular-nums">2027年1月末 正式公開予定</span>
       <span className="mt-0.5 text-xs font-medium text-blue-100">
         （事前案内・招待コードのお問い合わせはこちら）
       </span>
