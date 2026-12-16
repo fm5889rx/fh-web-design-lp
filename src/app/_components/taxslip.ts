@@ -6,4 +6,4 @@ export const TAXSLIP_APP_URL = "https://taxslip.fh-web-design.com";
 
 export const TAXSLIP_STATUS_LABEL = IS_TAXSLIP_RELEASED
   ? "公開中"
-  : "2027年1月末 正式公開予定";
+  : "2027年 年始 公開予定";
