@@ -7,6 +7,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "yearly" as const,
       priority: 0.3,
     })),
+    ...["repace", "taxslip"].map((path) => ({
+      url: `https://fh-web-design.com/${path}`,
+      changeFrequency: "monthly" as const,
+      priority: 0.9,
+    })),
     {
       url: "https://fh-web-design.com/story",
       changeFrequency: "yearly",

@@ -7,7 +7,7 @@ const OG_IMAGE = {
   url: "/opengraph-image.png",
   width: 1200,
   height: 630,
-  alt: "FH WEB DESIGN の生活記録Webアプリ『RePace』公開中",
+  alt: "FH WEB DESIGN",
 };
 
 /** ページごとの title / description / canonical / OGP / Twitter Card をまとめて作る。 */

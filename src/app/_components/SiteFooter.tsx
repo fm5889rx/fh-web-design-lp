@@ -9,6 +9,16 @@ export function SiteFooter() {
       <nav aria-label="フッター">
         <ul className="flex flex-wrap justify-center gap-x-6 gap-y-3">
           <li>
+            <Link href="/repace" className={LINK_CLASS}>
+              RePace
+            </Link>
+          </li>
+          <li>
+            <Link href="/taxslip" className={LINK_CLASS}>
+              TaxSlip
+            </Link>
+          </li>
+          <li>
             <a href={APP_URL} className={LINK_CLASS}>
               RePace アプリを開く
             </a>
