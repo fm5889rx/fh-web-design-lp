@@ -42,7 +42,7 @@ const SECTIONS = [
 
 export default function ContactPrivacyPage() {
   return (
-    <PageShell>
+    <PageShell section="hub">
         <h1 className="text-2xl font-semibold tracking-wide">
           お問い合わせにおける個人情報の取り扱い
         </h1>
