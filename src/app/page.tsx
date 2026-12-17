@@ -103,8 +103,14 @@ export default function Home() {
             width={1800}
             height={1000}
             priority
-            className="h-auto w-48 mix-blend-multiply sm:w-60"
+            className="h-auto w-56 mix-blend-multiply sm:w-72"
           />
+          <p className="mt-6 font-[family-name:var(--font-brand)] text-4xl font-light uppercase tracking-[0.3em] text-[#2F3437] sm:text-5xl lg:text-6xl">
+            FH{" "}
+            <span className="bg-gradient-to-r from-[#3E7A52] to-[#7CC293] bg-clip-text font-semibold text-transparent">
+              WEB DESIGN
+            </span>
+          </p>
           <p className="mt-8 rounded-full bg-white px-4 py-1.5 text-xs font-semibold tracking-widest text-slate-700 shadow-sm ring-1 ring-slate-200 sm:text-sm">
             AIを駆使した一気通貫開発
           </p>

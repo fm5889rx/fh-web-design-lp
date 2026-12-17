@@ -247,41 +247,24 @@ export default function RePacePage() {
         }}
       />
       {/* Hero */}
-      <header className="relative overflow-hidden bg-gradient-to-b from-[#A8DAB5]/60 via-[#A8DAB5]/20 to-[#FAFAFA] px-6 pb-20 pt-12 text-center sm:pt-16">
-        <div
-          aria-hidden
-          className="pointer-events-none absolute -top-32 left-1/2 h-96 w-96 -translate-x-1/2 rounded-full bg-[#A8DAB5]/40 blur-3xl"
-        />
-        <div className="relative mx-auto flex max-w-3xl flex-col items-center">
-          {/* 白背景のロゴを #FAFAFA 上に自然に馴染ませる */}
-          <Image
-            src="/logo.png"
-            alt="FH WEB DESIGN ロゴ"
-            width={1800}
-            height={1000}
-            priority
-            className="h-auto w-56 mix-blend-multiply sm:w-72"
-          />
-          <p className="mt-6 font-[family-name:var(--font-brand)] text-4xl font-light uppercase tracking-[0.3em] text-[#2F3437] sm:text-5xl lg:text-6xl">
-            FH{" "}
-            <span className="bg-gradient-to-r from-[#3E7A52] to-[#7CC293] bg-clip-text font-semibold text-transparent">
-              WEB DESIGN
+      <header className="border-b border-[#A8DAB5]/50 bg-[#F1F8F3] px-6 py-16 text-center sm:py-24">
+        <div className="mx-auto flex max-w-3xl flex-col items-center">
+          <p className="rounded-full bg-white px-4 py-1 text-xs font-semibold tabular-nums text-[#3E7A52] ring-1 ring-[#A8DAB5]">
+            2026年12月5日 正式リリース（公開中）
+          </p>
+          <p className="mt-6 text-3xl font-semibold tracking-wide text-[#3E7A52] sm:text-4xl">
+            RePace
+            <span className="mt-1 block text-sm font-normal tracking-widest text-[#2F3437]/60">
+              リペース
             </span>
           </p>
-
-          <span className="mt-10 rounded-full bg-white/70 px-4 py-1 text-xs font-medium tracking-widest text-[#3E7A52] shadow-sm ring-1 ring-[#A8DAB5]">
-            正式リリース
-          </span>
-          <h1 className="mt-6 [word-break:auto-phrase] text-balance text-2xl font-semibold leading-relaxed sm:text-3xl lg:text-4xl">
+          <h1 className="mt-6 [word-break:auto-phrase] text-balance text-2xl font-semibold leading-relaxed sm:text-3xl lg:text-4xl lg:leading-relaxed">
             生活記録Webアプリ『RePace』
-            <span className="block text-lg font-normal text-[#3E7A52] sm:text-xl">
-              2026年12月5日 正式リリース（公開中）
-            </span>
           </h1>
           <p className="mt-6 max-w-2xl text-pretty text-sm leading-loose text-[#2F3437]/80 sm:text-base">
             毎日5％刻みのグラフを手描きする負担、診察前にコンビニでコピーを取るストレスをゼロに。休職中の方の心に寄り添う、優しいデジタルツールをお届けします。
           </p>
-          <div className="mt-8">
+          <div className="mt-10">
             <AppCta />
           </div>
         </div>
