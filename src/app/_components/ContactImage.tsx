@@ -5,6 +5,7 @@ import Image from "next/image";
 // alt にも実際の文字列は入れない。
 const IMAGES = {
   mail: { src: "/contact/mail.png", width: 657, height: 73, alt: "メールアドレス（画像）", className: "h-[18px]" },
+  repaceMail: { src: "/contact/repace-mail.png", width: 674, height: 68, alt: "メールアドレス（画像）", className: "h-[17px]" },
   address: { src: "/contact/address.png", width: 344, height: 81, alt: "所在地（画像）", className: "h-5" },
 } as const;
 

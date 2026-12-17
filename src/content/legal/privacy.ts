@@ -72,12 +72,13 @@ FH WEB DESIGN（以下「当事務所」といいます。）は、当事務所�
 
 ## お問い合わせ先
 FH WEB DESIGN（代表者：森 太）  
-info@fh-web-design.com
+repace@fh-web-design.com
 
 ---
 
 2026年12月5日 制定  
 2026年12月6日 改定  
 2026年12月11日 改定  
+2026年12月17日 改定  
 FH WEB DESIGN
 `;
