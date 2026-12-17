@@ -9,11 +9,11 @@ import { pageMetadata, SITE_NAME, SITE_URL } from "./_components/seo";
 import { TAXSLIP_STATUS_LABEL } from "./_components/taxslip";
 
 const DESCRIPTION =
-  "FH WEB DESIGN の公式サイトです。休職・リワーク向け生活記録Webアプリ「RePace（リペース）」と、小規模事業主向け源泉徴収・納付書転記控えSaaS「TaxSlip（タックススリップ）」を、企画から開発・運用まで自社で手がけています。";
+  "愛知県刈谷市のWeb・アプリ開発事務所。AIを駆使した一気通貫開発で、小規模事業主向け源泉徴収ツール「TaxSlip」やセルフケアアプリ「RePace」などの自社SaaS開発・受託開発を行っています。";
 
 export const metadata: Metadata = pageMetadata(
   "/",
-  "FH WEB DESIGN｜生活記録アプリ RePace・源泉徴収SaaS TaxSlip の開発事務所",
+  "FH WEB DESIGN｜AIを駆使した一気通貫Web・業務アプリ開発（愛知県刈谷市）",
   DESCRIPTION,
 );
 

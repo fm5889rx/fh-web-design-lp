@@ -9,11 +9,11 @@ import {
 } from "../_components/taxslip";
 
 const DESCRIPTION =
-  "従業員1〜5名・外注先を抱える小規模事業主向けの源泉徴収SaaS「TaxSlip（タックススリップ）」。給与・賞与・報酬の源泉所得税を自動計算し、e-Tax や納付書へ転記できるA4・1ページの控えシートと各種明細書を出力します。";
+  "従業員1〜5名・外注先を抱える小規模事業者向け。給与・賞与・外注報酬の源泉所得税を自動計算し、e-Taxや税務署の納付書へそのまま転記できるA4控えと法定調書用年間集計を出力します。";
 
 export const metadata: Metadata = pageMetadata(
   "/taxslip",
-  "TaxSlip（タックススリップ）｜源泉徴収の計算と納付書転記用の控えを作成｜FH WEB DESIGN",
+  "TaxSlip（タックススリップ）｜小規模事業主・フリーランスの源泉徴収計算＆納付書控え作成",
   DESCRIPTION,
   { withImage: false },
 );
