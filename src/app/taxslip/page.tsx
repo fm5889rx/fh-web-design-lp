@@ -46,21 +46,13 @@ const PLANS = [
     term: "料金はかかりません",
   },
   {
-    name: "月額プラン",
-    price: "980",
-    unit: "円 / 月",
-    summary: "透かしなしでA4帳票を印刷したい方に",
-    watermark: "透かしなし",
-    term: "いつでも解約可能",
-  },
-  {
     name: "年額プラン",
-    price: "9,000",
+    price: "1,000",
     unit: "円 / 年",
     summary:
       "1年間の源泉管理から1月末の法定調書集計まで、まとめてカバーしたい方に",
     watermark: "透かしなし",
-    term: "月あたり実質750円・年間2,760円お得",
+    term: "月あたり約83円",
     recommended: true,
   },
 ];
@@ -164,7 +156,7 @@ export default function TaxSlipPage() {
           <p className="mt-3 text-center text-xs text-slate-500">
             料金はすべて税込です。どのプランでも、計算・登録・画面での管理はすべてご利用いただけます。
           </p>
-          <ul className="mx-auto mt-10 grid max-w-5xl gap-6 md:grid-cols-3">
+          <ul className="mx-auto mt-10 grid max-w-3xl gap-6 md:grid-cols-2">
             {PLANS.map((plan) => (
               <li
                 key={plan.name}
@@ -174,16 +166,9 @@ export default function TaxSlipPage() {
                     : "border border-slate-200"
                 }`}
               >
-                <div className="flex min-h-7 items-center justify-between">
-                  <h3 className="text-sm font-semibold text-blue-900">
-                    {plan.name}
-                  </h3>
-                  {plan.recommended && (
-                    <span className="rounded-full bg-blue-900 px-3 py-1 text-xs font-semibold text-white">
-                      おすすめ
-                    </span>
-                  )}
-                </div>
+                <h3 className="text-sm font-semibold text-blue-900">
+                  {plan.name}
+                </h3>
                 <p className="mt-3">
                   <span className="text-4xl font-semibold tabular-nums">
                     {plan.price}
