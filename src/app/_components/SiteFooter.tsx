@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { APP_URL, O_SHEET_APP_URL } from "./links";
+import { APP_URL } from "./links";
 
 const LINK_CLASS = "underline underline-offset-4 hover:text-[#3E7A52]";
 
@@ -9,7 +9,6 @@ const LINKS = {
   hub: [
     { href: "/repace", label: "RePace" },
     { href: "/taxslip", label: "TaxSlip" },
-    { href: "/osheet", label: "おまもりシート" },
   ],
   repace: [
     { href: "/", label: "トップページ" },
@@ -22,14 +21,6 @@ const LINKS = {
   taxslip: [
     { href: "/", label: "トップページ" },
     { href: "/#contact", label: "お問い合わせ" },
-  ],
-  // 規約類はアプリ側（別ドメイン）に、おまもりシート専用のものがある。
-  osheet: [
-    { href: "/", label: "トップページ" },
-    { href: O_SHEET_APP_URL, label: "おまもりシートを開く" },
-    { href: `${O_SHEET_APP_URL}/terms`, label: "利用規約" },
-    { href: `${O_SHEET_APP_URL}/privacy`, label: "プライバシーポリシー" },
-    { href: `${O_SHEET_APP_URL}/tokushoho`, label: "特定商取引法に基づく表記" },
   ],
 };
 

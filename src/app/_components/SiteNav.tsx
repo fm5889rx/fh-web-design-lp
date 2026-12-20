@@ -8,7 +8,6 @@ const ITEMS = [
   { href: "/", label: "トップ" },
   { href: "/repace", label: "RePace" },
   { href: "/taxslip", label: "TaxSlip" },
-  { href: "/osheet", label: "おまもりシート" },
   { href: "/#contact", label: "お問い合わせ" },
 ];
 

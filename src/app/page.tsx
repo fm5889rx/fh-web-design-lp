@@ -53,18 +53,6 @@ const PRODUCTS = [
     accentClass: "border-t-blue-800",
     buttonClass: "bg-blue-900 hover:bg-blue-800",
   },
-  {
-    href: "/osheet",
-    name: "おまもりシート",
-    category: "シニアとご家族のための 医療・緊急時お守りカードアプリ",
-    description:
-      "かかりつけ医・飲んでいる薬・アレルギー・緊急連絡先をスマホ1つにまとめ、通院や救急のときにそのまま見せられるお守りカード。プリンターは不要で、離れて暮らす親御さんの分もご家族が用意できます。基本無料です。",
-    status: "公開中",
-    button: "おまもりシートを見る",
-    badgeClass: "bg-amber-50 text-amber-900 ring-1 ring-amber-200",
-    accentClass: "border-t-amber-500",
-    buttonClass: "bg-amber-700 hover:bg-amber-800",
-  },
 ];
 
 const STRENGTHS = [
@@ -141,7 +129,7 @@ export default function Home() {
           <h2 id="products-heading" className={H2}>
             自社開発プロダクト
           </h2>
-          <ul className="mx-auto mt-10 grid max-w-6xl gap-6 md:grid-cols-2 lg:grid-cols-3">
+          <ul className="mx-auto mt-10 grid max-w-5xl gap-6 md:grid-cols-2">
             {PRODUCTS.map((p) => (
               <li
                 key={p.name}
@@ -154,7 +142,7 @@ export default function Home() {
                 </p>
                 <h3 className="mt-4">
                   <span className="text-2xl font-semibold">{p.name}</span>
-                  {p.kana && <span className="ml-2 text-sm text-slate-500">（{p.kana}）</span>}
+                  <span className="ml-2 text-sm text-slate-500">（{p.kana}）</span>
                 </h3>
                 <p className="mt-2 text-sm font-medium text-slate-600">{p.category}</p>
                 <p className="mt-4 flex-1 text-sm leading-loose text-slate-600">{p.description}</p>
