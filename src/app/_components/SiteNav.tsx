@@ -9,10 +9,11 @@ const ITEMS = [
   { href: "/repace", label: "RePace" },
   { href: "/taxslip", label: "TaxSlip" },
   { href: "/osheet", label: "おまもりシート" },
+  { href: "/requote", label: "ReQuote" },
   { href: "/#contact", label: "お問い合わせ" },
 ];
 
-/** 全ページ共通のナビゲーション。md 未満ではハンバーガーメニューになる。 */
+/** 全ページ共通のナビゲーション。lg 未満ではハンバーガーメニューになる。 */
 export function SiteNav() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
@@ -51,12 +52,12 @@ export function SiteNav() {
         >
           FH <span className="font-semibold">WEB DESIGN</span>
         </Link>
-        <nav aria-label="メイン" className="hidden md:block">
+        <nav aria-label="メイン" className="hidden lg:block">
           <ul className="flex items-center gap-1">{links("block px-4 py-2")}</ul>
         </nav>
         <button
           type="button"
-          className="-mr-2 flex h-11 w-11 items-center justify-center rounded-lg text-slate-700 md:hidden"
+          className="-mr-2 flex h-11 w-11 items-center justify-center rounded-lg text-slate-700 lg:hidden"
           aria-expanded={open}
           aria-controls="site-menu"
           aria-label={open ? "メニューを閉じる" : "メニューを開く"}
@@ -68,7 +69,7 @@ export function SiteNav() {
         </button>
       </div>
       {open && (
-        <nav id="site-menu" aria-label="メイン" className="border-t border-slate-100 md:hidden">
+        <nav id="site-menu" aria-label="メイン" className="border-t border-slate-100 lg:hidden">
           <ul className="space-y-1 p-3">{links("block px-4 py-3")}</ul>
         </nav>
       )}

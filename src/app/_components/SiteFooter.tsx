@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { APP_URL, O_SHEET_APP_URL } from "./links";
+import { APP_URL, O_SHEET_APP_URL, REQUOTE_APP_URL } from "./links";
 
 const LINK_CLASS = "underline underline-offset-4 hover:text-[#3E7A52]";
 
@@ -10,6 +10,7 @@ const LINKS = {
     { href: "/repace", label: "RePace" },
     { href: "/taxslip", label: "TaxSlip" },
     { href: "/osheet", label: "おまもりシート" },
+    { href: "/requote", label: "ReQuote" },
   ],
   repace: [
     { href: "/", label: "トップページ" },
@@ -30,6 +31,13 @@ const LINKS = {
     { href: `${O_SHEET_APP_URL}/terms`, label: "利用規約" },
     { href: `${O_SHEET_APP_URL}/privacy`, label: "プライバシーポリシー" },
     { href: `${O_SHEET_APP_URL}/tokushoho`, label: "特定商取引法に基づく表記" },
+  ],
+  requote: [
+    { href: "/", label: "トップページ" },
+    { href: REQUOTE_APP_URL, label: "ReQuote を開く" },
+    { href: `${REQUOTE_APP_URL}/terms`, label: "利用規約" },
+    { href: `${REQUOTE_APP_URL}/privacy`, label: "プライバシーポリシー" },
+    { href: `${REQUOTE_APP_URL}/tokushoho`, label: "特定商取引法に基づく表記" },
   ],
 };
 

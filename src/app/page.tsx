@@ -65,6 +65,19 @@ const PRODUCTS = [
     accentClass: "border-t-amber-500",
     buttonClass: "bg-amber-700 hover:bg-amber-800",
   },
+  {
+    href: "/requote",
+    name: "ReQuote",
+    kana: "リ･クォート",
+    category: "事業者向け 見積り変更・分割請求・外注費管理サービス",
+    description:
+      "受託案件の見積り変更の履歴、分割請求と精算、外注費と粗利をまとめて管理し、帳票のPDF出力・印刷・メール送信ができるWebサービスです。",
+    status: "招待制で受付中",
+    button: "ReQuote を見る",
+    badgeClass: "bg-teal-50 text-teal-900 ring-1 ring-teal-200",
+    accentClass: "border-t-teal-700",
+    buttonClass: "bg-teal-800 hover:bg-teal-900",
+  },
 ];
 
 const STRENGTHS = [
@@ -141,7 +154,7 @@ export default function Home() {
           <h2 id="products-heading" className={H2}>
             自社開発プロダクト
           </h2>
-          <ul className="mx-auto mt-10 grid max-w-6xl gap-6 md:grid-cols-2 lg:grid-cols-3">
+          <ul className="mx-auto mt-10 grid max-w-5xl gap-6 md:grid-cols-2">
             {PRODUCTS.map((p) => (
               <li
                 key={p.name}
