@@ -29,6 +29,7 @@ const JSON_LD = {
 const PRODUCTS = [
   {
     href: "/repace",
+    icon: "/icons/repace.svg",
     name: "RePace",
     kana: "リペース",
     category: "生活・セルフケア支援アプリ",
@@ -42,6 +43,7 @@ const PRODUCTS = [
   },
   {
     href: "/taxslip",
+    icon: "/icons/taxslip.svg",
     name: "TaxSlip",
     kana: "タックススリップ",
     category: "小規模事業主向け 源泉徴収・納付書転記控えSaaS",
@@ -55,6 +57,7 @@ const PRODUCTS = [
   },
   {
     href: "/osheet",
+    icon: "/icons/osheet.svg",
     name: "おまもりシート",
     category: "シニアとご家族のための 医療・緊急時お守りカードアプリ",
     description:
@@ -67,6 +70,7 @@ const PRODUCTS = [
   },
   {
     href: "/requote",
+    icon: "/icons/requote.svg",
     name: "ReQuote",
     kana: "リ･クォート",
     category: "事業者向け 見積り変更・分割請求・外注費管理サービス",
@@ -169,7 +173,15 @@ export default function Home() {
                   <span className="text-2xl font-semibold">{p.name}</span>
                   {p.kana && <span className="ml-2 text-sm text-slate-500">（{p.kana}）</span>}
                 </h3>
-                <p className="mt-2 text-sm font-medium text-slate-600">{p.category}</p>
+                {/* 各アプリのアイコン。名前はすぐ上にあるので代替テキストは空にする。 */}
+                <Image
+                  src={p.icon}
+                  alt=""
+                  width={64}
+                  height={64}
+                  className="mt-4 h-16 w-16 rounded-2xl"
+                />
+                <p className="mt-4 text-sm font-medium text-slate-600">{p.category}</p>
                 <p className="mt-4 flex-1 text-sm leading-loose text-slate-600">{p.description}</p>
                 <Link
                   href={p.href}
