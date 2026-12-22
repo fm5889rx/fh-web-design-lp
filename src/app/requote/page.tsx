@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { SiteFooter } from "../_components/SiteFooter";
-import { REQUOTE_CONTACT_EMAIL } from "../_components/links";
+import { REQUOTE_APP_URL, REQUOTE_CONTACT_EMAIL } from "../_components/links";
 import { pageMetadata } from "../_components/seo";
 
 const DESCRIPTION =
@@ -68,6 +68,29 @@ const PLANS = [
   },
 ];
 
+const SECURITY = [
+  {
+    title: "2段階認証",
+    description:
+      "認証アプリを使う2段階認証に対応しています。組織のオーナーは必須、メンバーは任意で設定できます。",
+  },
+  {
+    title: "通信の暗号化",
+    description: "お使いの端末とサービスの間の通信は、暗号化されます。",
+  },
+  {
+    title: "大切な項目は暗号化して保存",
+    description:
+      "振込先の口座番号と口座名義、取引先の担当者名・電話番号・メモ、外注費のメモは、暗号化して保存します。",
+  },
+];
+
+const LEGAL = [
+  { path: "/tokushoho", label: "特定商取引法に基づく表記" },
+  { path: "/terms", label: "利用規約" },
+  { path: "/privacy", label: "プライバシーポリシー" },
+];
+
 const H2 = "text-center text-xl font-semibold tracking-wide sm:text-2xl";
 
 function Cta() {
@@ -132,12 +155,30 @@ export default function ReQuotePage() {
           </ul>
         </section>
 
+        <section aria-labelledby="security-heading" className="pb-16">
+          <h2 id="security-heading" className={H2}>
+            安全への取り組み
+          </h2>
+          <ul className="mt-10 grid gap-6 md:grid-cols-3">
+            {SECURITY.map(({ title, description }) => (
+              <li key={title} className="rounded-2xl bg-slate-50 p-7">
+                <h3 className="[word-break:auto-phrase] text-base font-semibold leading-relaxed text-teal-900">
+                  {title}
+                </h3>
+                <p className="mt-3 text-sm leading-loose text-slate-600">
+                  {description}
+                </p>
+              </li>
+            ))}
+          </ul>
+        </section>
+
         <section aria-labelledby="pricing-heading" className="pb-16">
           <h2 id="pricing-heading" className={H2}>
             料金プラン
           </h2>
           <p className="mx-auto mt-3 max-w-2xl text-pretty text-center text-xs leading-loose text-slate-500">
-            料金はすべて税込です。Proプランは、初めてのお申し込みから14日間は無料です（組織につき1回・カードの登録が必要）。終了日に自動で課金され、終了日の前日までに解約すれば料金はかかりません。
+            招待制のサービスです。料金はすべて税込です。Proプランは、初めてのお申し込みから14日間は無料です（組織につき1回・カードの登録が必要）。終了日に自動で課金され、終了日の前日までに解約すれば料金はかかりません。
           </p>
           <ul className="mx-auto mt-10 grid max-w-5xl gap-6 md:grid-cols-3">
             {PLANS.map((plan) => (
@@ -169,6 +210,21 @@ export default function ReQuotePage() {
             ※
             商工会議所の会員様向けに、Proプラン（年払い）が初回のみ2,000円引きになるプロモーションコードをご用意しています。ご希望の方は
             {REQUOTE_CONTACT_EMAIL} までご連絡ください。
+          </p>
+          <p className="mt-6 text-center text-xs leading-loose text-slate-500">
+            詳しい条件は、
+            {LEGAL.map(({ path, label }, i) => (
+              <span key={path}>
+                {i > 0 && "・"}
+                <a
+                  href={`${REQUOTE_APP_URL}${path}`}
+                  className="font-medium text-teal-800 underline underline-offset-4"
+                >
+                  {label}
+                </a>
+              </span>
+            ))}
+            をご確認ください。
           </p>
         </section>
 
