@@ -34,7 +34,6 @@ const LINKS = {
   ],
   requote: [
     { href: "/", label: "トップページ" },
-    { href: REQUOTE_APP_URL, label: "ReQuote を開く" },
     { href: `${REQUOTE_APP_URL}/terms`, label: "利用規約" },
     { href: `${REQUOTE_APP_URL}/privacy`, label: "プライバシーポリシー" },
     { href: `${REQUOTE_APP_URL}/tokushoho`, label: "特定商取引法に基づく表記" },

@@ -72,7 +72,7 @@ const PRODUCTS = [
     category: "事業者向け 見積り変更・分割請求・外注費管理サービス",
     description:
       "受託案件の見積り変更の履歴、分割請求と精算、外注費と粗利をまとめて管理し、帳票のPDF出力・印刷・メール送信ができるWebサービスです。",
-    status: "招待制で受付中",
+    status: "2027年春 公開予定",
     button: "ReQuote を見る",
     badgeClass: "bg-teal-50 text-teal-900 ring-1 ring-teal-200",
     accentClass: "border-t-teal-700",

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { SiteFooter } from "../_components/SiteFooter";
-import { REQUOTE_APP_URL, REQUOTE_CONTACT_EMAIL } from "../_components/links";
+import { REQUOTE_CONTACT_EMAIL } from "../_components/links";
 import { pageMetadata } from "../_components/seo";
 
 const DESCRIPTION =
@@ -42,45 +42,45 @@ const FEATURES = [
   },
 ];
 
+const RELEASE_LABEL = "2027年春 公開予定";
+
 const PLANS = [
   {
     name: "無料プラン",
     price: "0",
     unit: "円",
-    term: "料金はかかりません",
+    term: "登録直後はこのプランです",
     summary: "案件3件まで利用できます。",
   },
   {
-    name: "Proプラン",
+    name: "Proプラン（月払い）",
     price: "980",
     unit: "円 / 月",
-    term: "年払いは 9,800円 / 年",
-    summary: "14日間の無料トライアルがあります（自動課金はありません）。",
-    highlighted: true,
+    term: "初回は14日間無料",
+    summary: "案件数の上限なく利用できます。1か月ごとのお支払いです。",
+  },
+  {
+    name: "Proプラン（年払い）",
+    price: "9,800",
+    unit: "円 / 年",
+    term: "初回は14日間無料",
+    summary: "案件数の上限なく利用できます。1年ごとのお支払いです。",
   },
 ];
 
 const H2 = "text-center text-xl font-semibold tracking-wide sm:text-2xl";
-const LINK_CLASS = "font-medium text-teal-800 underline underline-offset-4";
 
 function Cta() {
   return (
-    <div className="flex flex-col items-center gap-4">
-      <a
-        href={`mailto:${REQUOTE_CONTACT_EMAIL}`}
-        className="inline-flex min-h-12 flex-col items-center justify-center rounded-2xl bg-teal-800 px-6 py-3 text-center font-semibold text-white shadow-sm transition-colors hover:bg-teal-900 sm:px-10"
-      >
-        <span className="text-base">利用を申し込む（招待制）</span>
-        <span className="mt-0.5 text-xs font-medium text-teal-100">
-          {REQUOTE_CONTACT_EMAIL} にご連絡ください
-        </span>
-      </a>
-      <p className="text-sm">
-        <a href={REQUOTE_APP_URL} className={LINK_CLASS}>
-          招待を受けた方はこちら（ReQuote を開く）
-        </a>
-      </p>
-    </div>
+    <a
+      href={`mailto:${REQUOTE_CONTACT_EMAIL}`}
+      className="inline-flex min-h-12 flex-col items-center justify-center rounded-2xl bg-teal-800 px-6 py-3 text-center font-semibold text-white shadow-sm transition-colors hover:bg-teal-900 sm:px-10"
+    >
+      <span className="text-base tabular-nums">{RELEASE_LABEL}</span>
+      <span className="mt-0.5 text-xs font-medium text-teal-100">
+        （事前のお問い合わせは {REQUOTE_CONTACT_EMAIL} へ）
+      </span>
+    </a>
   );
 }
 
@@ -90,7 +90,7 @@ export default function ReQuotePage() {
       <header className="border-b border-teal-100 bg-teal-50/60 px-6 py-16 text-center sm:py-24">
         <div className="mx-auto flex max-w-3xl flex-col items-center">
           <p className="rounded-full bg-white px-4 py-1 text-xs font-semibold text-teal-900 ring-1 ring-teal-200">
-            招待制で受付中
+            {RELEASE_LABEL}
           </p>
           <p className="mt-6 text-3xl font-semibold tracking-wide text-teal-800 sm:text-4xl">
             ReQuote
@@ -136,18 +136,14 @@ export default function ReQuotePage() {
           <h2 id="pricing-heading" className={H2}>
             料金プラン
           </h2>
-          <p className="mt-3 text-center text-xs text-slate-500">
-            料金はすべて税込です。
+          <p className="mx-auto mt-3 max-w-2xl text-pretty text-center text-xs leading-loose text-slate-500">
+            料金はすべて税込です。Proプランは、初めてのお申し込みから14日間は無料です（組織につき1回・カードの登録が必要）。終了日に自動で課金され、終了日の前日までに解約すれば料金はかかりません。
           </p>
-          <ul className="mx-auto mt-10 grid max-w-3xl gap-6 md:grid-cols-2">
+          <ul className="mx-auto mt-10 grid max-w-5xl gap-6 md:grid-cols-3">
             {PLANS.map((plan) => (
               <li
                 key={plan.name}
-                className={`rounded-2xl bg-white p-7 shadow-sm ${
-                  plan.highlighted
-                    ? "border-2 border-teal-800"
-                    : "border border-slate-200"
-                }`}
+                className="rounded-2xl border border-slate-200 bg-white p-7 shadow-sm"
               >
                 <h3 className="text-sm font-semibold text-teal-900">
                   {plan.name}
@@ -169,6 +165,11 @@ export default function ReQuotePage() {
               </li>
             ))}
           </ul>
+          <p className="mx-auto mt-6 max-w-3xl rounded-xl bg-slate-50 px-5 py-4 text-xs leading-loose text-slate-600">
+            ※
+            商工会議所の会員様向けに、Proプラン（年払い）が初回のみ2,000円引きになるプロモーションコードをご用意しています。ご希望の方は
+            {REQUOTE_CONTACT_EMAIL} までご連絡ください。
+          </p>
         </section>
 
         <div className="pb-20 text-center">
