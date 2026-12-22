@@ -23,6 +23,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.8,
     },
     {
+      url: "https://fh-web-design.com/requote",
+      changeFrequency: "monthly",
+      priority: 0.8,
+    },
+    {
       url: "https://fh-web-design.com/story",
       changeFrequency: "yearly",
       priority: 0.6,
