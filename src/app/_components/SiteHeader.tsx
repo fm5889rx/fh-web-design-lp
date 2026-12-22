@@ -9,8 +9,8 @@ export function SiteHeader() {
         <Image
           src="/logo.png"
           alt="FH WEB DESIGN ロゴ"
-          width={900}
-          height={500}
+          width={1400}
+          height={800}
           priority
           className="h-auto w-32 mix-blend-multiply"
         />

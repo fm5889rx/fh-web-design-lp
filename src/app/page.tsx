@@ -125,8 +125,8 @@ export default function Home() {
           <Image
             src="/logo.png"
             alt="FH WEB DESIGN ロゴ"
-            width={1800}
-            height={1000}
+            width={1400}
+            height={800}
             priority
             className="h-auto w-56 mix-blend-multiply sm:w-72"
           />
