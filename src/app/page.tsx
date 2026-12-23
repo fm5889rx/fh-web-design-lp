@@ -4,6 +4,7 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import { ContactForm } from "./_components/ContactForm";
 import { ContactImage } from "./_components/ContactImage";
+import { Portfolio } from "./_components/Portfolio";
 import { SiteFooter } from "./_components/SiteFooter";
 import { pageMetadata, SITE_NAME, SITE_URL } from "./_components/seo";
 import { TAXSLIP_STATUS_LABEL } from "./_components/taxslip";
@@ -193,6 +194,8 @@ export default function Home() {
             ))}
           </ul>
         </section>
+
+        <Portfolio />
 
         <section aria-labelledby="strengths-heading" className="pb-16">
           <h2 id="strengths-heading" className={H2}>
