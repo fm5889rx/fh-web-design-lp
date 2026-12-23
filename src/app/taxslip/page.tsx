@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { SiteFooter } from "../_components/SiteFooter";
 import { pageMetadata } from "../_components/seo";
@@ -108,6 +109,14 @@ export default function TaxSlipPage() {
               タックススリップ
             </span>
           </p>
+          <Image
+            src="/icons/taxslip.svg"
+            alt=""
+            width={80}
+            height={80}
+            priority
+            className="mt-5 h-20 w-20 rounded-2xl"
+          />
           <h1 className="mt-6 [word-break:auto-phrase] text-balance text-2xl font-semibold leading-relaxed sm:text-3xl lg:text-4xl lg:leading-relaxed">
             小規模事業者・フリーランスの源泉徴収と納付書作成を、もっとシンプルに、正確に。
           </h1>
