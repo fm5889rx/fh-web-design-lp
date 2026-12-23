@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import { SiteFooter } from "../_components/SiteFooter";
 import { O_SHEET_APP_URL } from "../_components/links";
 import { pageMetadata, SITE_NAME, SITE_URL } from "../_components/seo";
@@ -145,6 +146,14 @@ export default function OSheetPage() {
               o-sheet
             </span>
           </p>
+          <Image
+            src="/icons/osheet.svg"
+            alt=""
+            width={80}
+            height={80}
+            priority
+            className="mt-5 h-20 w-20 rounded-2xl"
+          />
           <h1 className="mt-6 [word-break:auto-phrase] text-balance text-2xl font-semibold leading-relaxed sm:text-3xl lg:text-4xl lg:leading-relaxed">
             もしものときに見せる、スマホのお守りカード。
           </h1>

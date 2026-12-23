@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import { SiteFooter } from "../_components/SiteFooter";
 import { REQUOTE_APP_URL, REQUOTE_CONTACT_EMAIL } from "../_components/links";
 import { pageMetadata } from "../_components/seo";
@@ -115,9 +116,16 @@ export default function ReQuotePage() {
           <p className="rounded-full bg-white px-4 py-1 text-xs font-semibold text-teal-900 ring-1 ring-teal-200">
             {RELEASE_LABEL}
           </p>
-          <p className="mt-6 text-3xl font-semibold tracking-wide text-teal-800 sm:text-4xl">
-            ReQuote
-            <span className="mt-1 block text-sm font-normal tracking-widest text-slate-500">
+          <p className="mt-6 flex flex-col items-center">
+            <Image
+              src="/logos/requote.png"
+              alt="ReQuote"
+              width={1200}
+              height={320}
+              priority
+              className="h-auto w-64 sm:w-72"
+            />
+            <span className="text-sm tracking-widest text-slate-500">
               リ･クォート
             </span>
           </p>

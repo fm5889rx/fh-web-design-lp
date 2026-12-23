@@ -258,6 +258,14 @@ export default function RePacePage() {
               リペース
             </span>
           </p>
+          <Image
+            src="/icons/repace.svg"
+            alt=""
+            width={80}
+            height={80}
+            priority
+            className="mt-5 h-20 w-20 rounded-2xl"
+          />
           <h1 className="mt-6 [word-break:auto-phrase] text-balance text-2xl font-semibold leading-relaxed sm:text-3xl lg:text-4xl lg:leading-relaxed">
             生活記録Webアプリ『RePace』
           </h1>
