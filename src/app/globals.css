@@ -31,3 +31,8 @@ body {
     var(--font-geist-sans), "Hiragino Sans", "Hiragino Kaku Gothic ProN",
     "Yu Gothic", Meiryo, sans-serif;
 }
+
+/* 詳細ダイアログを開いている間は、背後のページをスクロールさせない */
+html:has(dialog[open]) {
+  overflow: hidden;
+}
