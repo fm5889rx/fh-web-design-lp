@@ -83,6 +83,19 @@ const PRODUCTS = [
     accentClass: "border-t-teal-700",
     buttonClass: "bg-teal-800 hover:bg-teal-900",
   },
+  {
+    href: "/cockpit",
+    icon: "/icons/cockpit.png",
+    name: "Myコックピット",
+    category: "次の予定を見逃さないデスクトップアプリ（Mac・Windows）",
+    description:
+      "作業や音楽に没頭していても、介護や打ち合わせの時刻を画面と音でお知らせします。作業タイマー、カレンダーの取り込み、RePace への行動記録の送信に対応しています。",
+    status: "初期版を公開中",
+    button: "Myコックピットを見る",
+    badgeClass: "bg-slate-100 text-slate-800 ring-1 ring-slate-300",
+    accentClass: "border-t-slate-700",
+    buttonClass: "bg-slate-800 hover:bg-slate-900",
+  },
 ];
 
 const STRENGTHS = [

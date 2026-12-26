@@ -11,6 +11,7 @@ const LINKS = {
     { href: "/taxslip", label: "TaxSlip" },
     { href: "/osheet", label: "おまもりシート" },
     { href: "/requote", label: "ReQuote" },
+    { href: "/cockpit", label: "Myコックピット" },
   ],
   repace: [
     { href: "/", label: "トップページ" },
@@ -31,6 +32,12 @@ const LINKS = {
     { href: `${O_SHEET_APP_URL}/terms`, label: "利用規約" },
     { href: `${O_SHEET_APP_URL}/privacy`, label: "プライバシーポリシー" },
     { href: `${O_SHEET_APP_URL}/tokushoho`, label: "特定商取引法に基づく表記" },
+  ],
+  cockpit: [
+    { href: "/", label: "トップページ" },
+    { href: "/cockpit#data", label: "データの扱い" },
+    { href: "/cockpit#terms", label: "ご利用条件" },
+    { href: "/#contact", label: "お問い合わせ" },
   ],
   requote: [
     { href: "/", label: "トップページ" },
