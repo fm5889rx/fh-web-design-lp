@@ -10,7 +10,7 @@ import { RecordPdfPreview } from "../_components/RecordPdfPreview";
 import { RecordSheetPreview } from "../_components/RecordSheetPreview";
 
 const DESCRIPTION =
-  "休職中・リワーク通所中の方向けの生活記録Webアプリ「RePace（リペース）」。24時間の行動・気分・疲労感グラフをスマホのスライダーで直感入力し、診察用のA4横PDFを1クリックで作成。基本無料でお使いいただけます。";
+  "生活記録Webアプリ「RePace（リペース）」。24時間の行動・気分・疲労感をスマホで記録し、A4横1枚にまとめます。休職・リワーク中の診察用にも、日々の生活の振り返りにも。基本無料でお使いいただけます。";
 
 export const metadata: Metadata = pageMetadata(
   "/repace",
@@ -270,7 +270,7 @@ export default function RePacePage() {
             生活記録Webアプリ『RePace』
           </h1>
           <p className="mt-6 max-w-2xl text-pretty text-sm leading-loose text-[#2F3437]/80 sm:text-base">
-            毎日5％刻みのグラフを手描きする負担、診察前にコンビニでコピーを取るストレスをゼロに。休職中の方の心に寄り添う、優しいデジタルツールをお届けします。
+            毎日の行動と気分を記録して、1週間をA4横1枚で振り返れます。休職中・リワーク通所中の方は、そのまま診察に持っていけます。忙しい毎日の時間の使い方や、体調の波に気づきたい方にもおすすめです。
           </p>
           <div className="mt-10">
             <AppCta />
@@ -333,6 +333,22 @@ export default function RePacePage() {
           <div className="mt-10">
             <AppCta />
           </div>
+        </section>
+
+        {/* Myコックピット連携 */}
+        <section aria-labelledby="cockpit-heading" className="mx-auto max-w-3xl pb-16 text-center">
+          <h2 id="cockpit-heading" className="text-xl font-semibold tracking-wide sm:text-2xl">
+            Myコックピットと連携できます
+          </h2>
+          <p className="mt-6 text-pretty text-sm leading-loose text-[#2F3437]/85 sm:text-base">
+            パソコンの常駐アプリ「Myコックピット」でこなした予定や作業を、ワンクリックでRePaceに送れます。気分や疲労感は、RePaceで書き足してください。
+          </p>
+          <Link
+            href="/cockpit"
+            className="mt-4 inline-block text-sm font-medium text-[#3E7A52] underline underline-offset-4"
+          >
+            Myコックピットを見る →
+          </Link>
         </section>
 
         {/* Input screens */}
