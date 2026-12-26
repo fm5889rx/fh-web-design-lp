@@ -10,6 +10,7 @@ const ITEMS = [
   { href: "/taxslip", label: "TaxSlip" },
   { href: "/osheet", label: "おまもりシート" },
   { href: "/requote", label: "ReQuote" },
+  { href: "/cockpit", label: "Myコックピット" },
   { href: "/#contact", label: "お問い合わせ" },
 ];
 
