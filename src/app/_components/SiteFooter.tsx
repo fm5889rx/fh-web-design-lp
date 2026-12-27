@@ -37,6 +37,7 @@ const LINKS = {
     { href: "/", label: "トップページ" },
     { href: "/cockpit#data", label: "データの扱い" },
     { href: "/cockpit#terms", label: "ご利用条件" },
+    { href: "/cockpit/privacy", label: "プライバシーポリシー" },
     { href: "/#contact", label: "お問い合わせ" },
   ],
   requote: [

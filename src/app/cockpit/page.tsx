@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import Link from "next/link";
 import { SiteFooter } from "../_components/SiteFooter";
 import { COCKPIT_DOWNLOAD } from "../_components/links";
 import { pageMetadata, SITE_NAME, SITE_URL } from "../_components/seo";
@@ -22,7 +23,7 @@ const JSON_LD = {
   url: `${SITE_URL}/cockpit`,
   applicationCategory: "UtilitiesApplication",
   operatingSystem: "macOS, Windows",
-  inLanguage: "ja",
+  inLanguage: ["ja", "en"],
   offers: { "@type": "Offer", price: "0", priceCurrency: "JPY" },
   publisher: { "@type": "Organization", name: SITE_NAME, url: SITE_URL },
 };
@@ -78,14 +79,16 @@ const INSTALL = [
 
 const DATA = [
   "予定・行動の記録・設定は、お使いのパソコン内に保存します。当事務所のサーバーには送られません。",
-  "RePace のトークンと Googleカレンダーの非公開URLは、Mac ではキーチェーン、Windows では資格情報マネージャーに保存します。",
-  "外部との通信は、設定した場合の RePace への送信と、Googleカレンダーの読み込みだけです。BGM はブラウザで開きます。",
-  "アプリを削除しても、設定ファイルや保存したトークン・非公開URLが残ることがあります。",
+  "RePace のトークン、Googleカレンダーの非公開URL、Google の認証情報は、Mac ではキーチェーン、Windows では資格情報マネージャーに保存します。Mac で新しい版に入れ替えると、キーチェーンへのアクセス確認が出ることがあります。",
+  "外部との通信は、設定した場合の RePace への送信と Googleカレンダーの読み込み・同期、そして新しい版の確認（GitHub）だけです。BGM はブラウザで開きます。",
+  "Google への同期を接続すると、予定の件名と時刻がご自身の Googleカレンダーに送られます。",
+  "アプリを削除しても、設定ファイルや保存したトークン・認証情報が残ることがあります。",
 ];
 
 const TERMS = [
   "現在の版（初期版）は、無料でご利用いただけます。",
   "不具合がある可能性があります。大切な予定は、このアプリだけに頼らないでください。",
+  "特に Googleカレンダーへの同期と Windows 版は、実際の環境での動作確認が十分ではありません。",
   "本アプリの利用により生じた損害について、当事務所に故意または重大な過失がある場合を除き、責任を負いません。",
   "インストーラーの再配布や改変はご遠慮ください。",
   "医療機器ではありません。服薬や介護の判断は、ご自身や専門家の指示に従ってください。",
@@ -221,6 +224,15 @@ export default function CockpitPage() {
             起動中は、Dock やタスクバーにアイコンを表示しません。画面を開くときと終了するときは、メニューバー（Windows
             はタスクトレイ）のアイコンから操作します。「×」（Windows は最小化も）で閉じても終了しません。
           </p>
+          <ul className="mt-4 list-disc space-y-2 pl-5 text-sm leading-loose text-slate-600">
+            <li>表示は日本語と英語です。パソコンの言語に合わせ、設定画面でも切り替えられます。</li>
+            <li>
+              起動時と1日1回、新しい版を確認し、「更新して再起動」を押したときだけ入れ替えます。0.6.0以前をお使いの場合は、一度だけ手動で入れ直してください。
+            </li>
+            <li>
+              Googleカレンダーへの同期も設定できます（Google Cloud で、ご自身の「デスクトップアプリ」用 OAuth クライアントの作成が必要です）。
+            </li>
+          </ul>
         </section>
 
         {[
@@ -236,6 +248,13 @@ export default function CockpitPage() {
                 <li key={item}>{item}</li>
               ))}
             </ul>
+            {id === "data" && (
+              <p className="mt-4 text-sm">
+                <Link href="/cockpit/privacy" className="font-medium text-teal-800 underline underline-offset-4">
+                  Myコックピットのプライバシーポリシー →
+                </Link>
+              </p>
+            )}
           </section>
         ))}
 
