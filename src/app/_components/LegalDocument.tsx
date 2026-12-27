@@ -13,6 +13,13 @@ const components: Components = {
   h2: ({ children }) => (
     <h2 className="mb-2 mt-8 text-base font-semibold">{children}</h2>
   ),
+  h3: ({ children }) => <h3 className="mb-1 mt-5 font-semibold">{children}</h3>,
+  a: ({ href, children }) => (
+    <a href={href} className="text-[#3E7A52] underline underline-offset-4">
+      {children}
+    </a>
+  ),
+  code: ({ children }) => <code className="break-all rounded bg-[#2F3437]/5 px-1">{children}</code>,
   p: ({ children }) => <p className="my-3">{children}</p>,
   ul: ({ children }) => <ul className="my-2 list-disc pl-5">{children}</ul>,
   ol: ({ children }) => <ol className="my-2 list-decimal pl-5">{children}</ol>,
