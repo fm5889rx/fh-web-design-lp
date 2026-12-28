@@ -12,6 +12,7 @@ const LINKS = {
     { href: "/osheet", label: "おまもりシート" },
     { href: "/requote", label: "ReQuote" },
     { href: "/cockpit", label: "Myコックピット" },
+    { href: "/autobpm", label: "AutoBPM" },
   ],
   repace: [
     { href: "/", label: "トップページ" },
@@ -38,6 +39,12 @@ const LINKS = {
     { href: "/cockpit#data", label: "データの扱い" },
     { href: "/cockpit#terms", label: "ご利用条件" },
     { href: "/cockpit/privacy", label: "プライバシーポリシー" },
+    { href: "/#contact", label: "お問い合わせ" },
+  ],
+  autobpm: [
+    { href: "/", label: "トップページ" },
+    { href: "/autobpm#data", label: "データの扱い" },
+    { href: "/autobpm#terms", label: "ご利用条件" },
     { href: "/#contact", label: "お問い合わせ" },
   ],
   requote: [
