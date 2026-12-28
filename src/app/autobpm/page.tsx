@@ -169,8 +169,8 @@ export default function AutoBpmPage() {
           </h2>
           <div className="mt-8 grid items-start gap-8 sm:grid-cols-2">
             {[
-              { src: "/autobpm/popover.png", height: 784, caption: "メニューバーから開く画面（ダークモード）", alt: "AutoBPM のダークモードの画面。再生中の曲名と BPM、半分・2倍・タップ・再解析のボタン、自動解析の設定、未設定の曲の一括解析ボタンが並んでいる" },
-              { src: "/autobpm/batch.png", height: 818, caption: "一括解析の実行中", alt: "AutoBPM の一括解析中の画面。進んだ曲数と進捗バー、処理中のファイル名、一時停止ボタンが表示されている" },
+              { src: "/autobpm/popover.png", height: 840, caption: "メニューバーから開く画面（ダークモード）", alt: "AutoBPM のダークモードの画面。再生中の曲名と BPM、半分・2倍・タップ・再解析のボタン、自動解析の設定、未設定の曲の一括解析ボタンが並んでいる" },
+              { src: "/autobpm/batch.png", height: 874, caption: "一括解析の実行中", alt: "AutoBPM の一括解析中の画面。進んだ曲数と進捗バー、処理中のファイル名、一時停止ボタンが表示されている" },
             ].map(({ src, height, caption, alt }) => (
               <figure key={src} className="mx-auto max-w-[340px]">
                 <Image
@@ -209,6 +209,9 @@ export default function AutoBpmPage() {
           </p>
           <ul className="mt-4 list-disc space-y-2 pl-5 text-sm leading-loose text-slate-600">
             <li>表示は日本語と英語です。Mac の言語に合わせて切り替わります。</li>
+            <li>
+              「アプリケーション」に入れたアプリは、Mac へのログイン時に自動で起動します（初期設定でオン）。画面のスイッチでオフにできます。
+            </li>
             <li>起動時と約1日ごとに新しい版を確認し、画面の「インストール」を押して入れ替えます。</li>
           </ul>
         </section>
