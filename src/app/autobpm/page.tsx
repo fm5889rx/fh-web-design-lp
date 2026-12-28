@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import { SiteFooter } from "../_components/SiteFooter";
-import { AUTOBPM_DOWNLOAD, AUTOBPM_VERSION } from "../_components/links";
+import { AUTOBPM_DOWNLOAD, AUTOBPM_RELEASED, AUTOBPM_VERSION } from "../_components/links";
 import { pageMetadata, SITE_NAME, SITE_URL } from "../_components/seo";
 
 const DESCRIPTION =
@@ -22,9 +22,7 @@ const JSON_LD = {
   url: `${SITE_URL}/autobpm`,
   applicationCategory: "MultimediaApplication",
   operatingSystem: "macOS 14 以降",
-  softwareVersion: AUTOBPM_VERSION,
   inLanguage: ["ja", "en"],
-  offers: { "@type": "Offer", price: "0", priceCurrency: "JPY" },
   publisher: { "@type": "Organization", name: SITE_NAME, url: SITE_URL },
 };
 
@@ -32,7 +30,7 @@ const STRENGTHS = [
   {
     title: "聴くだけで BPM が入る",
     description:
-      "ミュージックアプリで曲が変わると、BPM が未設定の曲を自動で解析して書き込みます。未設定の曲をまとめて解析することもでき、途中で一時停止できます。",
+      "ミュージックアプリで曲が変わると、BPM が未設定の曲を自動で解析して書き込みます。書き込んだ値はファイルやライブラリに保存されるため、iPhoneと同期してもそのまま使えます。未設定の曲をまとめて解析することもでき、途中で一時停止できます。",
   },
   {
     title: "ジャンルに合わせた補正",
@@ -45,6 +43,27 @@ const STRENGTHS = [
       "半分・2倍、タップテンポ、再生位置の前後の解析し直しを、ボタンやキーでその場で行えます。手で直した曲は、自動解析で上書きしません。",
   },
 ];
+
+const USE_CASES = [
+  {
+    title: "ランニングや作業用のプレイリスト作りに",
+    description:
+      "ミュージックアプリの「スマートプレイリスト」と組み合わせれば、「BPM 130〜145の曲だけを集めたランニング用リスト」や「BPM 80以下の落ち着いた作業用リスト」を自動で作れます。",
+  },
+  {
+    title: "iPhoneへの同期や車内での再生に",
+    description:
+      "解析したテンポはミュージックのライブラリ自体に書き込まれるため、iPhoneと同期したときやカーオーディオで再生するときも、BPM情報がそのまま引き継がれます。",
+  },
+  {
+    title: "数千曲あるローカル音源の整理に",
+    description:
+      "これまで手作業では追いつかなかった大量のCD取り込み音源やダウンロード曲も、一括解析機能を使えば、空欄だった BPM 欄をまとめて埋められます。",
+  },
+];
+
+// 新しい順に並べる。
+const CHANGELOG = [{ date: "2026年12月28日", text: "v0.3.0 初期版を公開しました。" }];
 
 // ダウンロードボタンに表示する OS アイコン（24x24 の SVG パス）
 const APPLE_ICON =
@@ -87,9 +106,16 @@ const TERMS = [
 
 const H2 = "text-center text-xl font-semibold tracking-wide sm:text-2xl";
 
-function Downloads() {
+function Downloads({ className = "items-center" }: { className?: string }) {
+  if (!AUTOBPM_RELEASED) {
+    return (
+      <p className="inline-block rounded-2xl bg-white px-6 py-3 text-center text-sm font-semibold text-indigo-900 ring-1 ring-indigo-200">
+        ダウンロードは公開版（v1.0.0）から開始します
+      </p>
+    );
+  }
   return (
-    <ul className="flex flex-col items-center justify-center gap-5 sm:flex-row sm:items-start">
+    <ul className={`flex flex-col gap-5 ${className}`}>
       {DOWNLOADS.map(({ href, icon, label, note }) => (
         <li key={href} className="text-center">
           <a
@@ -117,31 +143,39 @@ export default function AutoBpmPage() {
           __html: JSON.stringify(JSON_LD).replace(/</g, "\\u003c"),
         }}
       />
-      <header className="border-b border-indigo-100 bg-indigo-50/60 px-6 py-16 text-center sm:py-24">
-        <div className="mx-auto flex max-w-3xl flex-col items-center">
-          <p className="rounded-full bg-white px-4 py-1 text-xs font-semibold text-indigo-900 ring-1 ring-indigo-200">
-            初期版を無料公開中
-          </p>
-          <p className="mt-6 text-3xl font-semibold tracking-wide text-indigo-800 sm:text-4xl">
-            AutoBPM
-          </p>
-          <Image
-            src="/icons/autobpm.png"
-            alt=""
-            width={80}
-            height={80}
-            priority
-            className="mt-5 h-20 w-20"
-          />
-          <h1 className="mt-6 [word-break:auto-phrase] text-balance text-2xl font-semibold leading-relaxed sm:text-3xl lg:text-4xl lg:leading-relaxed">
-            曲のテンポを、自動でライブラリに。
-          </h1>
-          <p className="mt-6 max-w-2xl text-pretty text-sm leading-loose text-slate-600 sm:text-base">
-            ミュージックアプリで再生中の曲を解析して、BPM 欄に書き込みます。メニューバーに常駐する Mac 用アプリです。
-          </p>
-          <div className="mt-10">
-            <Downloads />
+      <header className="border-b border-indigo-100 bg-indigo-50/60 px-6 py-16 sm:py-24">
+        <div className="mx-auto grid max-w-5xl items-center gap-12 md:grid-cols-[1fr_auto]">
+          <div className="flex flex-col items-center text-center md:items-start md:text-left">
+            <p className="rounded-full bg-white px-4 py-1 text-xs font-semibold tabular-nums text-indigo-900 ring-1 ring-indigo-200">
+              {AUTOBPM_RELEASED ? `無料公開中（v${AUTOBPM_VERSION}）` : "公開版（v1.0.0）を準備中"}
+            </p>
+            <div className="mt-6 flex items-center gap-4">
+              <Image src="/icons/autobpm.png" alt="" width={64} height={64} priority className="h-16 w-16" />
+              <p className="text-3xl font-semibold tracking-wide text-indigo-800 sm:text-4xl">AutoBPM</p>
+            </div>
+            <h1 className="mt-6 [word-break:auto-phrase] text-balance text-2xl font-semibold leading-relaxed sm:text-3xl sm:leading-relaxed">
+              曲のテンポを、自動でライブラリに。
+            </h1>
+            <p className="mt-6 max-w-xl text-pretty text-sm leading-loose text-slate-600 sm:text-base">
+              ミュージックアプリで再生中の曲を解析して、BPM 欄に書き込みます。メニューバーに常駐する Mac 用アプリです。
+            </p>
+            <div className="mt-8">
+              <Downloads className="items-center md:items-start" />
+            </div>
+            {AUTOBPM_RELEASED && (
+              <p className="mt-3 text-xs leading-relaxed text-slate-500">
+                ※初期版で提供中の機能は、今後のアップデート後も無料でお使いいただけます。
+              </p>
+            )}
           </div>
+          <Image
+            src="/autobpm/popover.png"
+            alt="AutoBPM のダークモードの画面。再生中の曲名と BPM、半分・2倍・タップ・再解析のボタン、自動解析の設定、未設定の曲の一括解析ボタンが並んでいる"
+            width={680}
+            height={840}
+            priority
+            className="mx-auto h-auto w-full max-w-[320px] rounded-xl shadow-[0_20px_40px_rgba(0,0,0,0.25)] md:w-[300px] lg:w-[340px]"
+          />
         </div>
       </header>
 
@@ -163,58 +197,67 @@ export default function AutoBpmPage() {
           </ul>
         </section>
 
+        <section aria-labelledby="uses-heading" className="pb-16">
+          <h2 id="uses-heading" className={H2}>
+            こんな使い方に役立ちます
+          </h2>
+          <ul className="mt-10 grid gap-6 md:grid-cols-3">
+            {USE_CASES.map(({ title, description }) => (
+              <li key={title} className="rounded-2xl bg-slate-50 p-7">
+                <h3 className="[word-break:auto-phrase] text-base font-semibold leading-relaxed">{title}</h3>
+                <p className="mt-3 text-sm leading-loose text-slate-600">{description}</p>
+              </li>
+            ))}
+          </ul>
+        </section>
+
         <section aria-labelledby="screens-heading" className="mx-auto max-w-3xl pb-16">
           <h2 id="screens-heading" className={H2}>
             画面イメージ
           </h2>
-          <div className="mt-8 grid items-start gap-8 sm:grid-cols-2">
-            {[
-              { src: "/autobpm/popover.png", height: 840, caption: "メニューバーから開く画面（ダークモード）", alt: "AutoBPM のダークモードの画面。再生中の曲名と BPM、半分・2倍・タップ・再解析のボタン、自動解析の設定、未設定の曲の一括解析ボタンが並んでいる" },
-              { src: "/autobpm/batch.png", height: 874, caption: "一括解析の実行中", alt: "AutoBPM の一括解析中の画面。進んだ曲数と進捗バー、処理中のファイル名、一時停止ボタンが表示されている" },
-            ].map(({ src, height, caption, alt }) => (
-              <figure key={src} className="mx-auto max-w-[340px]">
-                <Image
-                  src={src}
-                  alt={alt}
-                  width={680}
-                  height={height}
-                  className="h-auto w-full rounded-2xl border border-slate-200 shadow-sm"
-                />
-                <figcaption className="mt-3 text-center text-sm text-slate-600">{caption}</figcaption>
-              </figure>
-            ))}
-          </div>
+          <figure className="mx-auto mt-8 max-w-[340px]">
+            <Image
+              src="/autobpm/batch.png"
+              alt="AutoBPM の一括解析中の画面。進んだ曲数と進捗バー、処理中のファイル名、一時停止ボタンが表示されている"
+              width={680}
+              height={874}
+              className="h-auto w-full rounded-2xl border border-slate-200 shadow-sm"
+            />
+            <figcaption className="mt-3 text-center text-sm text-slate-600">一括解析の実行中</figcaption>
+          </figure>
           <p className="mt-4 text-center text-xs text-slate-500">
             画面の曲名と曲数はデモデータです。
           </p>
         </section>
 
-        <section aria-labelledby="install-heading" className="mx-auto max-w-3xl pb-16">
-          <h2 id="install-heading" className={H2}>
-            インストール方法
-          </h2>
-          <p className="mt-4 text-center text-sm leading-loose text-slate-600">
-            開発元の署名（Appleの公証）がないため、インストール時に警告が表示されます。
-          </p>
-          <dl className="mt-8 divide-y divide-slate-200 rounded-2xl border border-slate-200 px-6 py-2 text-sm">
-            {INSTALL.map(({ os, text }) => (
-              <div key={os} className="grid gap-1 py-4 sm:grid-cols-[7rem_1fr] sm:gap-4">
-                <dt className="font-medium text-slate-500">{os}</dt>
-                <dd className="leading-loose">{text}</dd>
-              </div>
-            ))}
-          </dl>
-          <p className="mt-6 text-sm leading-loose text-slate-600">
-            起動中は Dock にアイコンを表示せず、メニューバーのメトロノームのアイコンから操作します。
-          </p>
-          <ul className="mt-4 list-disc space-y-2 pl-5 text-sm leading-loose text-slate-600">
-            <li>表示は日本語と英語です。Mac の言語に合わせて切り替わります。</li>
-            <li>
-              「アプリケーション」に入れたアプリは、Mac へのログイン時に自動で起動します（初期設定でオン）。画面のスイッチでオフにできます。
-            </li>
-            <li>起動時と約1日ごとに新しい版を確認し、画面の「インストール」を押して入れ替えます。</li>
-          </ul>
-        </section>
+        {AUTOBPM_RELEASED && (
+          <section aria-labelledby="install-heading" className="mx-auto max-w-3xl pb-16">
+            <h2 id="install-heading" className={H2}>
+              インストール方法
+            </h2>
+            <p className="mt-4 text-center text-sm leading-loose text-slate-600">
+              開発元の署名（Appleの公証）がないため、インストール時に警告が表示されます。
+            </p>
+            <dl className="mt-8 divide-y divide-slate-200 rounded-2xl border border-slate-200 px-6 py-2 text-sm">
+              {INSTALL.map(({ os, text }) => (
+                <div key={os} className="grid gap-1 py-4 sm:grid-cols-[7rem_1fr] sm:gap-4">
+                  <dt className="font-medium text-slate-500">{os}</dt>
+                  <dd className="leading-loose">{text}</dd>
+                </div>
+              ))}
+            </dl>
+            <p className="mt-6 text-sm leading-loose text-slate-600">
+              起動中は Dock にアイコンを表示せず、メニューバーのメトロノームのアイコンから操作します。
+            </p>
+            <ul className="mt-4 list-disc space-y-2 pl-5 text-sm leading-loose text-slate-600">
+              <li>表示は日本語と英語です。Mac の言語に合わせて切り替わります。</li>
+              <li>
+                「アプリケーション」に入れたアプリは、Mac へのログイン時に自動で起動します（初期設定でオン）。画面のスイッチでオフにできます。
+              </li>
+              <li>起動時と約1日ごとに新しい版を確認し、画面の「インストール」を押して入れ替えます。</li>
+            </ul>
+          </section>
+        )}
 
         {[
           { id: "data", title: "データの扱い", items: DATA },
@@ -232,7 +275,23 @@ export default function AutoBpmPage() {
           </section>
         ))}
 
-        <div className="pb-20">
+        {AUTOBPM_RELEASED && (
+          <section aria-labelledby="changelog-heading" className="mx-auto max-w-3xl pb-16">
+            <h2 id="changelog-heading" className={H2}>
+              更新履歴
+            </h2>
+            <ul className="mt-8 divide-y divide-slate-200 rounded-2xl border border-slate-200 px-6 py-2 text-sm">
+              {CHANGELOG.map(({ date, text }) => (
+                <li key={text} className="grid gap-1 py-4 sm:grid-cols-[9rem_1fr] sm:gap-4">
+                  <span className="font-medium tabular-nums text-slate-500">{date}</span>
+                  <span className="leading-loose">{text}</span>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
+
+        <div className="pb-20 text-center">
           <Downloads />
         </div>
       </main>
