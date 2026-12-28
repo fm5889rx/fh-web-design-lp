@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { SiteFooter } from "../_components/SiteFooter";
-import { COCKPIT_DOWNLOAD } from "../_components/links";
+import { COCKPIT_DOWNLOAD, COCKPIT_RELEASED, COCKPIT_VERSION } from "../_components/links";
 import { pageMetadata, SITE_NAME, SITE_URL } from "../_components/seo";
 
 const DESCRIPTION =
@@ -24,7 +24,6 @@ const JSON_LD = {
   applicationCategory: "UtilitiesApplication",
   operatingSystem: "macOS, Windows",
   inLanguage: ["ja", "en"],
-  offers: { "@type": "Offer", price: "0", priceCurrency: "JPY" },
   publisher: { "@type": "Organization", name: SITE_NAME, url: SITE_URL },
 };
 
@@ -44,6 +43,30 @@ const STRENGTHS = [
     description:
       "Googleカレンダー（Mac ではカレンダーアプリも）から今日の予定を取り込めます。こなした行動は、ワンクリックで RePace に送れます。Mac のカレンダーで「移動時間」を設定した予定は、出発する時刻にお知らせします。",
   },
+];
+
+const USE_CASES = [
+  {
+    title: "介護やケアの時刻を忘れないために",
+    description:
+      "送り迎えや見守りなど、決まった時刻の予定を入れておけば、作業に集中していても10分前と時刻になったときに気づけます。",
+  },
+  {
+    title: "打ち合わせ前の集中作業に",
+    description:
+      "ミニ表示で次の予定までの残り時間を見ながら、作業タイマーと BGM を使えます。区切りをつけて打ち合わせに向かえます。",
+  },
+  {
+    title: "一日の行動の振り返りに",
+    description:
+      "こなした行動はワンクリックで RePace に送れます。体調と合わせて、あとから一日の過ごし方を振り返れます。",
+  },
+];
+
+// 新しい順に並べる。
+const CHANGELOG = [
+  { date: "2026年12月27日", text: "v0.10.1 Googleの認証を待っている間に使える「キャンセル」ボタンを追加しました。" },
+  { date: "2026年12月27日", text: "v0.10.0 日本語と英語の表示、自動アップデート、Googleカレンダーへの同期に対応しました。" },
 ];
 
 // ダウンロードボタンに表示する OS アイコン（24x24 の SVG パス）
@@ -96,9 +119,16 @@ const TERMS = [
 
 const H2 = "text-center text-xl font-semibold tracking-wide sm:text-2xl";
 
-function Downloads() {
+function Downloads({ className = "items-center justify-center sm:flex-row sm:items-start" }: { className?: string }) {
+  if (!COCKPIT_RELEASED) {
+    return (
+      <p className="inline-block rounded-2xl bg-white px-6 py-3 text-center text-sm font-semibold text-teal-900 ring-1 ring-teal-200">
+        ダウンロードは公開版（v1.0.0）から開始します
+      </p>
+    );
+  }
   return (
-    <ul className="flex flex-col items-center justify-center gap-5 sm:flex-row sm:items-start">
+    <ul className={`flex flex-col gap-5 ${className}`}>
       {DOWNLOADS.map(({ href, icon, label, note }) => (
         <li key={href} className="text-center">
           <a
@@ -126,31 +156,39 @@ export default function CockpitPage() {
           __html: JSON.stringify(JSON_LD).replace(/</g, "\\u003c"),
         }}
       />
-      <header className="border-b border-teal-100 bg-teal-50/60 px-6 py-16 text-center sm:py-24">
-        <div className="mx-auto flex max-w-3xl flex-col items-center">
-          <p className="rounded-full bg-white px-4 py-1 text-xs font-semibold text-teal-900 ring-1 ring-teal-200">
-            初期版を無料公開中
-          </p>
-          <p className="mt-6 text-3xl font-semibold tracking-wide text-teal-800 sm:text-4xl">
-            Myコックピット
-          </p>
-          <Image
-            src="/icons/cockpit.png"
-            alt=""
-            width={80}
-            height={80}
-            priority
-            className="mt-5 h-20 w-20"
-          />
-          <h1 className="mt-6 [word-break:auto-phrase] text-balance text-2xl font-semibold leading-relaxed sm:text-3xl lg:text-4xl lg:leading-relaxed">
-            没頭していても、次の予定を見逃さない。
-          </h1>
-          <p className="mt-6 max-w-2xl text-pretty text-sm leading-loose text-slate-600 sm:text-base">
-            介護やケア、打ち合わせ、休憩。作業や音楽に集中していると過ぎてしまう時刻を、パソコンに常駐してお知らせします。
-          </p>
-          <div className="mt-10">
-            <Downloads />
+      <header className="border-b border-teal-100 bg-teal-50/60 px-6 py-16 sm:py-24">
+        <div className="mx-auto grid max-w-6xl items-center gap-12 md:grid-cols-2">
+          <div className="flex flex-col items-center text-center md:items-start md:text-left">
+            <p className="rounded-full bg-white px-4 py-1 text-xs font-semibold tabular-nums text-teal-900 ring-1 ring-teal-200">
+              {COCKPIT_RELEASED ? `無料公開中（v${COCKPIT_VERSION}）` : "公開版（v1.0.0）を準備中"}
+            </p>
+            <div className="mt-6 flex items-center gap-4">
+              <Image src="/icons/cockpit.png" alt="" width={64} height={64} priority className="h-16 w-16" />
+              <p className="text-3xl font-semibold tracking-wide text-teal-800 sm:text-4xl">Myコックピット</p>
+            </div>
+            <h1 className="mt-6 [word-break:auto-phrase] text-balance text-2xl font-semibold leading-relaxed sm:text-3xl sm:leading-relaxed">
+              没頭していても、次の予定を見逃さない。
+            </h1>
+            <p className="mt-6 max-w-xl text-pretty text-sm leading-loose text-slate-600 sm:text-base">
+              介護やケア、打ち合わせ、休憩。作業や音楽に集中していると過ぎてしまう時刻を、パソコンに常駐してお知らせします。
+            </p>
+            <div className="mt-8">
+              <Downloads className="items-center md:items-start" />
+            </div>
           </div>
+          <figure className="mx-auto w-full max-w-xl">
+            <Image
+              src="/cockpit/main.png"
+              alt="メインコックピット。次の予定までのカウントダウンと今日の予定一覧、作業タイマーと BGM、行動履歴と RePace への送信状況が3列に並んでいる"
+              width={1800}
+              height={1280}
+              priority
+              className="h-auto w-full rounded-xl shadow-[0_20px_40px_rgba(0,0,0,0.25)]"
+            />
+            <figcaption className="mt-4 text-center text-xs text-slate-500">
+              メインコックピット（画面の予定・記録はデモデータです）
+            </figcaption>
+          </figure>
         </div>
       </header>
 
@@ -172,22 +210,24 @@ export default function CockpitPage() {
           </ul>
         </section>
 
+        <section aria-labelledby="uses-heading" className="pb-16">
+          <h2 id="uses-heading" className={H2}>
+            こんな使い方に役立ちます
+          </h2>
+          <ul className="mt-10 grid gap-6 md:grid-cols-3">
+            {USE_CASES.map(({ title, description }) => (
+              <li key={title} className="rounded-2xl bg-slate-50 p-7">
+                <h3 className="[word-break:auto-phrase] text-base font-semibold leading-relaxed">{title}</h3>
+                <p className="mt-3 text-sm leading-loose text-slate-600">{description}</p>
+              </li>
+            ))}
+          </ul>
+        </section>
+
         <section aria-labelledby="screens-heading" className="mx-auto max-w-3xl pb-16">
           <h2 id="screens-heading" className={H2}>
             画面イメージ
           </h2>
-          <figure className="mt-8">
-            <Image
-              src="/cockpit/main.png"
-              alt="メインコックピット。次の予定までのカウントダウンと今日の予定一覧、作業タイマーと BGM、行動履歴と RePace への送信状況が3列に並んでいる"
-              width={1800}
-              height={1280}
-              className="h-auto w-full rounded-2xl border border-slate-200 shadow-sm"
-            />
-            <figcaption className="mt-3 text-center text-sm text-slate-600">
-              メインコックピット
-            </figcaption>
-          </figure>
           <figure className="mx-auto mt-8 max-w-[340px]">
             <Image
               src="/cockpit/mini.png"
@@ -205,35 +245,37 @@ export default function CockpitPage() {
           </p>
         </section>
 
-        <section aria-labelledby="install-heading" className="mx-auto max-w-3xl pb-16">
-          <h2 id="install-heading" className={H2}>
-            インストール方法
-          </h2>
-          <p className="mt-4 text-center text-sm leading-loose text-slate-600">
-            開発元の署名（Appleの公証・Windowsの署名）がないため、初回に警告が表示されます。
-          </p>
-          <dl className="mt-8 divide-y divide-slate-200 rounded-2xl border border-slate-200 px-6 py-2 text-sm">
-            {INSTALL.map(({ os, text }) => (
-              <div key={os} className="grid gap-1 py-4 sm:grid-cols-[7rem_1fr] sm:gap-4">
-                <dt className="font-medium text-slate-500">{os}</dt>
-                <dd className="leading-loose">{text}</dd>
-              </div>
-            ))}
-          </dl>
-          <p className="mt-6 text-sm leading-loose text-slate-600">
-            起動中は、Dock やタスクバーにアイコンを表示しません。画面を開くときと終了するときは、メニューバー（Windows
-            はタスクトレイ）のアイコンから操作します。「×」（Windows は最小化も）で閉じても終了しません。
-          </p>
-          <ul className="mt-4 list-disc space-y-2 pl-5 text-sm leading-loose text-slate-600">
-            <li>表示は日本語と英語です。パソコンの言語に合わせ、設定画面でも切り替えられます。</li>
-            <li>
-              起動時と1日1回、新しい版を確認し、「更新して再起動」を押したときだけ入れ替えます。0.8.0以前をお使いの場合は、一度だけ手動で入れ直してください。
-            </li>
-            <li>
-              Googleカレンダーへの同期も設定できます（Google Cloud で、ご自身の「デスクトップアプリ」用 OAuth クライアントの作成が必要です）。
-            </li>
-          </ul>
-        </section>
+        {COCKPIT_RELEASED && (
+          <section aria-labelledby="install-heading" className="mx-auto max-w-3xl pb-16">
+            <h2 id="install-heading" className={H2}>
+              インストール方法
+            </h2>
+            <p className="mt-4 text-center text-sm leading-loose text-slate-600">
+              開発元の署名（Appleの公証・Windowsの署名）がないため、初回に警告が表示されます。
+            </p>
+            <dl className="mt-8 divide-y divide-slate-200 rounded-2xl border border-slate-200 px-6 py-2 text-sm">
+              {INSTALL.map(({ os, text }) => (
+                <div key={os} className="grid gap-1 py-4 sm:grid-cols-[7rem_1fr] sm:gap-4">
+                  <dt className="font-medium text-slate-500">{os}</dt>
+                  <dd className="leading-loose">{text}</dd>
+                </div>
+              ))}
+            </dl>
+            <p className="mt-6 text-sm leading-loose text-slate-600">
+              起動中は、Dock やタスクバーにアイコンを表示しません。画面を開くときと終了するときは、メニューバー（Windows
+              はタスクトレイ）のアイコンから操作します。「×」（Windows は最小化も）で閉じても終了しません。
+            </p>
+            <ul className="mt-4 list-disc space-y-2 pl-5 text-sm leading-loose text-slate-600">
+              <li>表示は日本語と英語です。パソコンの言語に合わせ、設定画面でも切り替えられます。</li>
+              <li>
+                起動時と1日1回、新しい版を確認し、「更新して再起動」を押したときだけ入れ替えます。0.8.0以前をお使いの場合は、一度だけ手動で入れ直してください。
+              </li>
+              <li>
+                Googleカレンダーへの同期も設定できます（Google Cloud で、ご自身の「デスクトップアプリ」用 OAuth クライアントの作成が必要です）。
+              </li>
+            </ul>
+          </section>
+        )}
 
         {[
           { id: "data", title: "データの扱い", items: DATA },
@@ -258,7 +300,23 @@ export default function CockpitPage() {
           </section>
         ))}
 
-        <div className="pb-20">
+        {COCKPIT_RELEASED && (
+          <section aria-labelledby="changelog-heading" className="mx-auto max-w-3xl pb-16">
+            <h2 id="changelog-heading" className={H2}>
+              更新履歴
+            </h2>
+            <ul className="mt-8 divide-y divide-slate-200 rounded-2xl border border-slate-200 px-6 py-2 text-sm">
+              {CHANGELOG.map(({ date, text }) => (
+                <li key={text} className="grid gap-1 py-4 sm:grid-cols-[9rem_1fr] sm:gap-4">
+                  <span className="font-medium tabular-nums text-slate-500">{date}</span>
+                  <span className="leading-loose">{text}</span>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
+
+        <div className="pb-20 text-center">
           <Downloads />
         </div>
       </main>

@@ -5,6 +5,7 @@ import type { ReactNode } from "react";
 import { ContactForm } from "./_components/ContactForm";
 import { ContactImage } from "./_components/ContactImage";
 import { Portfolio } from "./_components/Portfolio";
+import { DESKTOP_PREPARING_LABEL } from "./_components/links";
 import { SiteFooter } from "./_components/SiteFooter";
 import { pageMetadata, SITE_NAME, SITE_URL } from "./_components/seo";
 import { TAXSLIP_STATUS_LABEL } from "./_components/taxslip";
@@ -108,7 +109,7 @@ const DESKTOP_APPS: Product[] = [
     category: "次の予定を見逃さないデスクトップアプリ（Mac・Windows）",
     description:
       "作業や音楽に没頭していても、介護や打ち合わせの時刻を画面と音でお知らせします。作業タイマー、カレンダーの取り込み、RePace への行動記録の送信に対応しています。",
-    status: "初期版を公開中",
+    status: DESKTOP_PREPARING_LABEL,
     button: "Myコックピットを見る",
     badgeClass: "bg-slate-100 text-slate-800 ring-1 ring-slate-300",
     accentClass: "border-t-slate-700",
@@ -121,7 +122,7 @@ const DESKTOP_APPS: Product[] = [
     category: "曲のテンポを自動で記録するメニューバーアプリ（Mac）",
     description:
       "ミュージックアプリで再生中の曲や、BPM が未設定の曲を解析して、BPM 欄に書き込みます。一括解析や、倍・半分のテンポの手直しにも対応しています。",
-    status: "初期版を公開中",
+    status: DESKTOP_PREPARING_LABEL,
     button: "AutoBPM を見る",
     badgeClass: "bg-indigo-50 text-indigo-900 ring-1 ring-indigo-200",
     accentClass: "border-t-indigo-700",
