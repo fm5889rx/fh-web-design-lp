@@ -175,6 +175,9 @@ export default function CockpitPage() {
             <div className="mt-8">
               <Downloads className="items-center md:items-start" />
             </div>
+            <p className="mt-4 max-w-xl text-pretty text-xs leading-relaxed text-slate-500">
+              正式版（1.0.0）から、一部の機能が有料になります。
+            </p>
           </div>
           <figure className="mx-auto w-full max-w-xl">
             <Image
