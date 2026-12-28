@@ -27,7 +27,21 @@ const JSON_LD = {
   description: DESCRIPTION,
 };
 
-const PRODUCTS = [
+type Product = {
+  href: string;
+  icon: string;
+  name: string;
+  kana?: string;
+  category: string;
+  description: string;
+  status: string;
+  button: string;
+  badgeClass: string;
+  accentClass: string;
+  buttonClass: string;
+};
+
+const PRODUCTS: Product[] = [
   {
     href: "/repace",
     icon: "/icons/repace.svg",
@@ -83,6 +97,10 @@ const PRODUCTS = [
     accentClass: "border-t-teal-700",
     buttonClass: "bg-teal-800 hover:bg-teal-900",
   },
+];
+
+// 自社開発の Web サービスとは分けて掲載する、パソコンに入れて使うアプリ。
+const DESKTOP_APPS: Product[] = [
   {
     href: "/cockpit",
     icon: "/icons/cockpit.png",
@@ -95,6 +113,19 @@ const PRODUCTS = [
     badgeClass: "bg-slate-100 text-slate-800 ring-1 ring-slate-300",
     accentClass: "border-t-slate-700",
     buttonClass: "bg-slate-800 hover:bg-slate-900",
+  },
+  {
+    href: "/autobpm",
+    icon: "/icons/autobpm.png",
+    name: "AutoBPM",
+    category: "曲のテンポを自動で記録するメニューバーアプリ（Mac）",
+    description:
+      "ミュージックアプリで再生中の曲や、BPM が未設定の曲を解析して、BPM 欄に書き込みます。一括解析や、倍・半分のテンポの手直しにも対応しています。",
+    status: "初期版を公開中",
+    button: "AutoBPM を見る",
+    badgeClass: "bg-indigo-50 text-indigo-900 ring-1 ring-indigo-200",
+    accentClass: "border-t-indigo-700",
+    buttonClass: "bg-indigo-800 hover:bg-indigo-900",
   },
 ];
 
@@ -128,6 +159,45 @@ const COMPANY_INFO: { label: string; value: ReactNode }[] = [
 ];
 
 const H2 = "text-center text-xl font-semibold tracking-wide sm:text-2xl";
+
+function ProductCards({ items }: { items: Product[] }) {
+  return (
+    <ul className="mx-auto mt-10 grid max-w-5xl gap-6 md:grid-cols-2">
+      {items.map((p) => (
+        <li
+          key={p.name}
+          className={`flex flex-col rounded-2xl border border-t-4 border-slate-200 bg-white p-7 shadow-sm sm:p-8 ${p.accentClass}`}
+        >
+          <p>
+            <span className={`inline-block rounded-full px-3 py-1 text-xs font-semibold tabular-nums ${p.badgeClass}`}>
+              {p.status}
+            </span>
+          </p>
+          <h3 className="mt-4">
+            <span className="text-2xl font-semibold">{p.name}</span>
+            {p.kana && <span className="ml-2 text-sm text-slate-500">（{p.kana}）</span>}
+          </h3>
+          {/* 各アプリのアイコン。名前はすぐ上にあるので代替テキストは空にする。 */}
+          <Image
+            src={p.icon}
+            alt=""
+            width={64}
+            height={64}
+            className="mt-4 h-16 w-16 rounded-2xl"
+          />
+          <p className="mt-4 text-sm font-medium text-slate-600">{p.category}</p>
+          <p className="mt-4 flex-1 text-sm leading-loose text-slate-600">{p.description}</p>
+          <Link
+            href={p.href}
+            className={`mt-6 rounded-full px-6 py-3 text-center text-sm font-semibold text-white transition-colors ${p.buttonClass}`}
+          >
+            {p.button}
+          </Link>
+        </li>
+      ))}
+    </ul>
+  );
+}
 
 export default function Home() {
   return (
@@ -172,40 +242,14 @@ export default function Home() {
           <h2 id="products-heading" className={H2}>
             自社開発プロダクト
           </h2>
-          <ul className="mx-auto mt-10 grid max-w-5xl gap-6 md:grid-cols-2">
-            {PRODUCTS.map((p) => (
-              <li
-                key={p.name}
-                className={`flex flex-col rounded-2xl border border-t-4 border-slate-200 bg-white p-7 shadow-sm sm:p-8 ${p.accentClass}`}
-              >
-                <p>
-                  <span className={`inline-block rounded-full px-3 py-1 text-xs font-semibold tabular-nums ${p.badgeClass}`}>
-                    {p.status}
-                  </span>
-                </p>
-                <h3 className="mt-4">
-                  <span className="text-2xl font-semibold">{p.name}</span>
-                  {p.kana && <span className="ml-2 text-sm text-slate-500">（{p.kana}）</span>}
-                </h3>
-                {/* 各アプリのアイコン。名前はすぐ上にあるので代替テキストは空にする。 */}
-                <Image
-                  src={p.icon}
-                  alt=""
-                  width={64}
-                  height={64}
-                  className="mt-4 h-16 w-16 rounded-2xl"
-                />
-                <p className="mt-4 text-sm font-medium text-slate-600">{p.category}</p>
-                <p className="mt-4 flex-1 text-sm leading-loose text-slate-600">{p.description}</p>
-                <Link
-                  href={p.href}
-                  className={`mt-6 rounded-full px-6 py-3 text-center text-sm font-semibold text-white transition-colors ${p.buttonClass}`}
-                >
-                  {p.button}
-                </Link>
-              </li>
-            ))}
-          </ul>
+          <ProductCards items={PRODUCTS} />
+        </section>
+
+        <section aria-labelledby="desktop-heading" className="pb-16">
+          <h2 id="desktop-heading" className={H2}>
+            デスクトップアプリ
+          </h2>
+          <ProductCards items={DESKTOP_APPS} />
         </section>
 
         <Portfolio />

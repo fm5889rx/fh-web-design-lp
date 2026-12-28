@@ -11,6 +11,7 @@ const ITEMS = [
   { href: "/osheet", label: "おまもりシート" },
   { href: "/requote", label: "ReQuote" },
   { href: "/cockpit", label: "Myコックピット" },
+  { href: "/autobpm", label: "AutoBPM" },
   { href: "/#contact", label: "お問い合わせ" },
 ];
 
@@ -49,12 +50,12 @@ export function SiteNav() {
         <Link
           href="/"
           onClick={() => setOpen(false)}
-          className="font-[family-name:var(--font-brand)] text-base uppercase tracking-[0.2em] text-slate-800"
+          className="whitespace-nowrap font-[family-name:var(--font-brand)] text-base uppercase tracking-[0.2em] text-slate-800"
         >
           FH <span className="font-semibold">WEB DESIGN</span>
         </Link>
         <nav aria-label="メイン" className="hidden lg:block">
-          <ul className="flex items-center gap-1">{links("block px-4 py-2")}</ul>
+          <ul className="flex items-center gap-1">{links("block whitespace-nowrap px-2 py-2 xl:px-4")}</ul>
         </nav>
         <button
           type="button"

@@ -15,3 +15,8 @@ export const COCKPIT_DOWNLOAD = {
   mac: `${COCKPIT_RELEASE}/MyCockpit_mac.dmg`,
   windows: `${COCKPIT_RELEASE}/MyCockpit_windows_setup.exe`,
 };
+
+// AutoBPM のインストーラー（配布用の公開リポジトリ）。ファイル名に版が入るため、版を上げたらここも直す。
+// 古い版を入れても、アプリの自動アップデートで最新版になる。
+export const AUTOBPM_VERSION = "0.2.1";
+export const AUTOBPM_DOWNLOAD = `https://github.com/fm5889rx/AutoBPM-releases/releases/download/v${AUTOBPM_VERSION}/AutoBPM-${AUTOBPM_VERSION}.pkg`;
