@@ -90,7 +90,7 @@ Googleから受け取った情報は、上の機能を提供するためだけ�
 ## 8. お問い合わせ
 
 FH WEB DESIGN
-メール：admin@fh-web-design.com
+メール：support@fh-web-design.com
 
 ---
 
@@ -185,5 +185,5 @@ If this policy changes, we will update this page and show the revision date.
 ## 8. Contact
 
 FH WEB DESIGN
-Email: admin@fh-web-design.com
+Email: support@fh-web-design.com
 `;
