@@ -30,5 +30,5 @@ export const AUTOBPM_DOWNLOAD = `https://github.com/fm5889rx/AutoBPM-releases/re
 
 // 英語フォームのボット判定（Cloudflare Turnstile）のサイトキー。公開してよい値。
 // 秘密キーは Cloudflare のシークレット TURNSTILE_SECRET_KEY に置く。
-// 空の間は、英語ページはフォームを出さず、メールでの連絡だけを案内する。
-export const TURNSTILE_SITE_KEY = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY ?? "";
+// 空にすると、英語ページはフォームを出さず、メールでの連絡だけを案内する。
+export const TURNSTILE_SITE_KEY = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY ?? "0x4AAAAAAHJPTlcVuQxzMm8r";
