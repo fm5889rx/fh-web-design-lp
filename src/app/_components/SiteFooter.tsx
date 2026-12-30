@@ -13,6 +13,7 @@ const LINKS = {
     { href: "/requote", label: "ReQuote" },
     { href: "/cockpit", label: "Myコックピット" },
     { href: "/autobpm", label: "AutoBPM" },
+    { href: "/en", label: "English" },
   ],
   repace: [
     { href: "/", label: "トップページ" },

@@ -27,3 +27,8 @@ export const COCKPIT_DOWNLOAD = {
 // 古い版を入れても、アプリの自動アップデートで最新版になる。
 export const AUTOBPM_VERSION = "0.3.0";
 export const AUTOBPM_DOWNLOAD = `https://github.com/fm5889rx/AutoBPM-releases/releases/download/v${AUTOBPM_VERSION}/AutoBPM-${AUTOBPM_VERSION}.pkg`;
+
+// 英語フォームのボット判定（Cloudflare Turnstile）のサイトキー。公開してよい値。
+// 秘密キーは Cloudflare のシークレット TURNSTILE_SECRET_KEY に置く。
+// 空の間は、英語ページはフォームを出さず、メールでの連絡だけを案内する。
+export const TURNSTILE_SITE_KEY = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY ?? "";

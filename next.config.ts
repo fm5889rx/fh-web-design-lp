@@ -19,6 +19,8 @@ const securityHeaders = [
 
 const nextConfig: NextConfig = {
   // 使用技術を応答ヘッダーで知らせない
+  // 日本語と英語でルートレイアウトを分けているため、404は app/global-not-found.tsx で返す
+  experimental: { globalNotFound: true },
   poweredByHeader: false,
   headers: async () => [{ source: "/:path*", headers: securityHeaders }],
   // Cloudflare Workers では画像最適化(IMAGES binding)を使わず、リサイズ済みの静的画像をそのまま配信する

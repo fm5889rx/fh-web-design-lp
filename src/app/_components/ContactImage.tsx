@@ -9,12 +9,18 @@ const IMAGES = {
   address: { src: "/contact/address.png", width: 344, height: 81, alt: "所在地（画像）", className: "h-5" },
 } as const;
 
-export function ContactImage({ kind }: { kind: keyof typeof IMAGES }) {
+export function ContactImage({
+  kind,
+  alt: altOverride,
+}: {
+  kind: keyof typeof IMAGES;
+  alt?: string;
+}) {
   const { src, width, height, alt, className } = IMAGES[kind];
   return (
     <Image
       src={src}
-      alt={alt}
+      alt={altOverride ?? alt}
       width={width}
       height={height}
       className={`inline-block ${className} w-auto align-middle`}
