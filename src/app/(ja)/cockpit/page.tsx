@@ -1,19 +1,24 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { SiteFooter } from "\@/app/_components/SiteFooter";
-import { COCKPIT_DOWNLOAD, COCKPIT_RELEASED, COCKPIT_VERSION } from "\@/app/_components/links";
-import { pageMetadata, SITE_NAME, SITE_URL } from "\@/app/_components/seo";
+import { SiteFooter } from "@/app/_components/SiteFooter";
+import { COCKPIT_DOWNLOAD, COCKPIT_RELEASED, COCKPIT_VERSION } from "@/app/_components/links";
+import { pageMetadata, SITE_NAME, SITE_URL } from "@/app/_components/seo";
 
 const DESCRIPTION =
   "作業や音楽に没頭していても、次の大切な予定を見逃さないデスクトップ常駐アプリ「Myコックピット」。予定時刻に画面と音でお知らせし、行動の記録は RePace へ送れます。Mac・Windows対応。";
 
-export const metadata: Metadata = pageMetadata(
+const BASE_METADATA = pageMetadata(
   "/cockpit",
   "Myコックピット｜次の予定を見逃さないデスクトップアプリ｜FH WEB DESIGN",
   DESCRIPTION,
   { withImage: false },
 );
+
+export const metadata: Metadata = {
+  ...BASE_METADATA,
+  alternates: { ...BASE_METADATA.alternates, languages: { ja: "/cockpit", en: "/en/cockpit", "x-default": "/cockpit" } },
+};
 
 const JSON_LD = {
   "@context": "https://schema.org",

@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { AppCta } from "\@/app/_components/AppCta";
-import { PageShell } from "\@/app/_components/PageShell";
-import { pageMetadata } from "\@/app/_components/seo";
+import { AppCta } from "@/app/_components/AppCta";
+import { PageShell } from "@/app/_components/PageShell";
+import { pageMetadata } from "@/app/_components/seo";
 
 export const metadata: Metadata = pageMetadata(
   "/story",

@@ -1,13 +1,13 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { SiteFooter } from "\@/app/_components/SiteFooter";
-import { pageMetadata } from "\@/app/_components/seo";
+import { SiteFooter } from "@/app/_components/SiteFooter";
+import { pageMetadata } from "@/app/_components/seo";
 import {
   IS_TAXSLIP_RELEASED,
   TAXSLIP_APP_URL,
   TAXSLIP_STATUS_LABEL,
-} from "\@/app/_components/taxslip";
+} from "@/app/_components/taxslip";
 
 const DESCRIPTION =
   "従業員1〜5名・外注先を抱える小規模事業者向け。給与・賞与・外注報酬の源泉所得税を自動計算し、e-Taxや税務署の納付書へそのまま転記できるA4控えと法定調書用年間集計を出力します。";

@@ -2,12 +2,12 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { AppCta } from "\@/app/_components/AppCta";
-import { SiteFooter } from "\@/app/_components/SiteFooter";
-import { pageMetadata, SITE_NAME, SITE_URL } from "\@/app/_components/seo";
-import { APP_URL } from "\@/app/_components/links";
-import { RecordPdfPreview } from "\@/app/_components/RecordPdfPreview";
-import { RecordSheetPreview } from "\@/app/_components/RecordSheetPreview";
+import { AppCta } from "@/app/_components/AppCta";
+import { SiteFooter } from "@/app/_components/SiteFooter";
+import { pageMetadata, SITE_NAME, SITE_URL } from "@/app/_components/seo";
+import { APP_URL } from "@/app/_components/links";
+import { RecordPdfPreview } from "@/app/_components/RecordPdfPreview";
+import { RecordSheetPreview } from "@/app/_components/RecordSheetPreview";
 
 const DESCRIPTION =
   "生活記録Webアプリ「RePace（リペース）」。24時間の行動・気分・疲労感をスマホで記録し、A4横1枚にまとめます。休職・リワーク中の診察用にも、日々の生活の振り返りにも。基本無料でお使いいただけます。";

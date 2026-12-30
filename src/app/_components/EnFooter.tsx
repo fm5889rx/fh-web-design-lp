@@ -2,8 +2,8 @@ import Link from "next/link";
 
 const LINKS = [
   { href: "/en#decalforge", label: "DecalForge" },
-  { href: "/autobpm", label: "AutoBPM" },
-  { href: "/cockpit", label: "My Cockpit" },
+  { href: "/en/autobpm", label: "AutoBPM" },
+  { href: "/en/cockpit", label: "My Cockpit" },
   { href: "/en/privacy", label: "Privacy Policy" },
 ];
 
