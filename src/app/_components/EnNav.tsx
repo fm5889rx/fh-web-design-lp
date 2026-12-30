@@ -11,7 +11,7 @@ const ITEMS = [
 ];
 
 /** 英語ページのナビゲーション。md 未満ではハンバーガーメニューになる。 */
-export function EnNav() {
+export function EnNav({ jaHref = "/" }: { jaHref?: string }) {
   const [open, setOpen] = useState(false);
 
   const links = (className: string) => (
@@ -29,7 +29,7 @@ export function EnNav() {
       ))}
       <li>
         <Link
-          href="/"
+          href={jaHref}
           hrefLang="ja"
           className={`${className} rounded-lg text-sm font-medium text-slate-600 transition-colors hover:bg-slate-50 hover:text-slate-900`}
         >

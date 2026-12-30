@@ -1,18 +1,23 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import { SiteFooter } from "\@/app/_components/SiteFooter";
-import { AUTOBPM_DOWNLOAD, AUTOBPM_RELEASED, AUTOBPM_VERSION } from "\@/app/_components/links";
-import { pageMetadata, SITE_NAME, SITE_URL } from "\@/app/_components/seo";
+import { SiteFooter } from "@/app/_components/SiteFooter";
+import { AUTOBPM_DOWNLOAD, AUTOBPM_RELEASED, AUTOBPM_VERSION } from "@/app/_components/links";
+import { pageMetadata, SITE_NAME, SITE_URL } from "@/app/_components/seo";
 
 const DESCRIPTION =
   "ミュージックアプリの曲のテンポ（BPM）を自動で解析して書き込む、Macのメニューバー常駐アプリ「AutoBPM」。一括解析と手直しにも対応しています。";
 
-export const metadata: Metadata = pageMetadata(
+const BASE_METADATA = pageMetadata(
   "/autobpm",
   "AutoBPM｜曲のBPMを自動で書き込むMacアプリ｜FH WEB DESIGN",
   DESCRIPTION,
   { withImage: false },
 );
+
+export const metadata: Metadata = {
+  ...BASE_METADATA,
+  alternates: { ...BASE_METADATA.alternates, languages: { ja: "/autobpm", en: "/en/autobpm", "x-default": "/autobpm" } },
+};
 
 const JSON_LD = {
   "@context": "https://schema.org",
@@ -170,9 +175,9 @@ export default function AutoBpmPage() {
           </div>
           <Image
             src="/autobpm/popover.png"
-            alt="AutoBPM のダークモードの画面。再生中の曲名と BPM、半分・2倍・タップ・再解析のボタン、自動解析の設定、未設定の曲の一括解析ボタンが並んでいる"
+            alt="AutoBPM のダークモードの画面。再生中の曲名と BPM、半分・2倍・タップ・再解析のボタン、自動解析の設定、未設定の曲の一括解析ボタン、音量をそろえる行、版番号が並んでいる"
             width={680}
-            height={840}
+            height={1038}
             priority
             className="mx-auto h-auto w-full max-w-[320px] rounded-xl shadow-[0_20px_40px_rgba(0,0,0,0.25)] md:w-[300px] lg:w-[340px]"
           />
@@ -220,7 +225,7 @@ export default function AutoBpmPage() {
               src="/autobpm/batch.png"
               alt="AutoBPM の一括解析中の画面。進んだ曲数と進捗バー、処理中のファイル名、一時停止ボタンが表示されている"
               width={680}
-              height={874}
+              height={1030}
               className="h-auto w-full rounded-2xl border border-slate-200 shadow-sm"
             />
             <figcaption className="mt-3 text-center text-sm text-slate-600">一括解析の実行中</figcaption>

@@ -4,6 +4,9 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
 
+// 英語版があるページでは、EN の行き先を対応するページにする。
+const EN_PAGES: Record<string, string> = { "/autobpm": "/en/autobpm", "/cockpit": "/en/cockpit" };
+
 const ITEMS = [
   { href: "/", label: "トップ" },
   { href: "/repace", label: "RePace" },
@@ -27,7 +30,7 @@ export function SiteNav() {
       return (
         <li key={href}>
           <Link
-            href={href}
+            href={href === "/en" ? (EN_PAGES[pathname] ?? href) : href}
             aria-current={current ? "page" : undefined}
             onClick={() => setOpen(false)}
             className={`${className} rounded-lg text-sm font-medium transition-colors ${

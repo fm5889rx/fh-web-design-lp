@@ -63,8 +63,8 @@ const PRODUCTS: Product[] = [
     subtitle: "Automatic BPM Analyzer for Apple Music",
     description:
       "A lightweight macOS menu bar utility that detects the currently playing track or unanalyzed songs in Apple Music and automatically writes accurate BPM tags to your library. Supports batch analysis and quick half/double-tempo adjustments for DJs, producers, and runners.",
-    href: "/autobpm",
-    button: "Learn More (Japanese)",
+    href: "/en/autobpm",
+    button: "Learn More",
     accentClass: "border-t-indigo-700",
     buttonClass: "bg-indigo-800 hover:bg-indigo-900",
   },
@@ -76,8 +76,8 @@ const PRODUCTS: Product[] = [
     subtitle: "Distraction-Free Schedule & Focus Timer",
     description:
       "A desktop companion that ensures you never miss important appointments, caregiving schedules, or meetings—even when you are deeply immersed in music or creative work. Features visual and audio alerts, a built-in focus timer, and calendar integration.",
-    href: "/cockpit",
-    button: "Learn More (Japanese)",
+    href: "/en/cockpit",
+    button: "Learn More",
     accentClass: "border-t-slate-700",
     buttonClass: "bg-slate-800 hover:bg-slate-900",
   },

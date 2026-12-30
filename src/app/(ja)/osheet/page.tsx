@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import { SiteFooter } from "\@/app/_components/SiteFooter";
-import { O_SHEET_APP_URL } from "\@/app/_components/links";
-import { pageMetadata, SITE_NAME, SITE_URL } from "\@/app/_components/seo";
+import { SiteFooter } from "@/app/_components/SiteFooter";
+import { O_SHEET_APP_URL } from "@/app/_components/links";
+import { pageMetadata, SITE_NAME, SITE_URL } from "@/app/_components/seo";
 
 const DESCRIPTION =
   "かかりつけ医、飲んでいる薬、アレルギー、家族の連絡先をスマホ1つに。通院や救急のときにそのまま見せられる「おまもりシート」。プリンター不要、基本無料。離れて暮らす親御さんの分も、ご家族が用意できます。";

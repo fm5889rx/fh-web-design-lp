@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import { SiteFooter } from "\@/app/_components/SiteFooter";
-import { REQUOTE_APP_URL, REQUOTE_CONTACT_EMAIL } from "\@/app/_components/links";
-import { pageMetadata } from "\@/app/_components/seo";
+import { SiteFooter } from "@/app/_components/SiteFooter";
+import { REQUOTE_APP_URL, REQUOTE_CONTACT_EMAIL } from "@/app/_components/links";
+import { pageMetadata } from "@/app/_components/seo";
 
 const DESCRIPTION =
   "受託案件の見積り変更・分割請求・外注費管理ができる事業者向けWebサービス「ReQuote（リ･クォート）」。見積変更の履歴、分割請求と精算、外注費と粗利の管理、帳票のPDF出力・印刷・メール送信に対応しています。";

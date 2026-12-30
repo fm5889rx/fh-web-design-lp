@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
-import { LegalDocument } from "\@/app/_components/LegalDocument";
-import { PageShell } from "\@/app/_components/PageShell";
-import { pageMetadata } from "\@/app/_components/seo";
-import { COCKPIT_PRIVACY_MARKDOWN } from "\@/content/legal/cockpit-privacy";
+import { LegalDocument } from "@/app/_components/LegalDocument";
+import { PageShell } from "@/app/_components/PageShell";
+import { pageMetadata } from "@/app/_components/seo";
+import { COCKPIT_PRIVACY_MARKDOWN } from "@/content/legal/cockpit-privacy";
 
 export const metadata: Metadata = pageMetadata(
   "/cockpit/privacy",

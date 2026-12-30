@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono, Josefin_Sans } from "next/font/google";
-import { SiteNav } from "\@/app/_components/SiteNav";
-import { SITE_URL } from "\@/app/_components/seo";
+import { SiteNav } from "@/app/_components/SiteNav";
+import { SITE_URL } from "@/app/_components/seo";
 import "../globals.css";
 
 const geistSans = Geist({

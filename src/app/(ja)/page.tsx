@@ -2,13 +2,13 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { ContactForm } from "\@/app/_components/ContactForm";
-import { ContactImage } from "\@/app/_components/ContactImage";
-import { Portfolio } from "\@/app/_components/Portfolio";
-import { DESKTOP_PREPARING_LABEL } from "\@/app/_components/links";
-import { SiteFooter } from "\@/app/_components/SiteFooter";
-import { pageMetadata, SITE_NAME, SITE_URL, TOP_LANGUAGES } from "\@/app/_components/seo";
-import { TAXSLIP_STATUS_LABEL } from "\@/app/_components/taxslip";
+import { ContactForm } from "@/app/_components/ContactForm";
+import { ContactImage } from "@/app/_components/ContactImage";
+import { Portfolio } from "@/app/_components/Portfolio";
+import { DESKTOP_PREPARING_LABEL } from "@/app/_components/links";
+import { SiteFooter } from "@/app/_components/SiteFooter";
+import { pageMetadata, SITE_NAME, SITE_URL, TOP_LANGUAGES } from "@/app/_components/seo";
+import { TAXSLIP_STATUS_LABEL } from "@/app/_components/taxslip";
 
 const DESCRIPTION =
   "愛知県刈谷市のWeb・アプリ開発事務所。AIを駆使した一気通貫開発で、小規模事業主向け源泉徴収ツール「TaxSlip」やセルフケアアプリ「RePace」などの自社SaaS開発・受託開発を行っています。";

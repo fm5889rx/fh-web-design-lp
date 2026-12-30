@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
-import { pageMetadata } from "\@/app/_components/seo";
+import { pageMetadata } from "@/app/_components/seo";
 import Link from "next/link";
-import { PRIVACY_MARKDOWN } from "\@/content/legal/privacy";
-import { LegalDocument } from "\@/app/_components/LegalDocument";
-import { PageShell } from "\@/app/_components/PageShell";
+import { PRIVACY_MARKDOWN } from "@/content/legal/privacy";
+import { LegalDocument } from "@/app/_components/LegalDocument";
+import { PageShell } from "@/app/_components/PageShell";
 
 export const metadata: Metadata = pageMetadata(
   "/privacy",

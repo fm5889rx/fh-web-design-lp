@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
-import { pageMetadata } from "\@/app/_components/seo";
-import { ContactImage } from "\@/app/_components/ContactImage";
-import { PageShell } from "\@/app/_components/PageShell";
+import { pageMetadata } from "@/app/_components/seo";
+import { ContactImage } from "@/app/_components/ContactImage";
+import { PageShell } from "@/app/_components/PageShell";
 
 export const metadata: Metadata = pageMetadata(
   "/privacy/contact",
