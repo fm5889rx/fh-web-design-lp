@@ -3,6 +3,9 @@ import type { Metadata } from "next";
 export const SITE_URL = "https://fh-web-design.com";
 export const SITE_NAME = "FH WEB DESIGN";
 
+// トップページの言語違い（hreflang）。
+export const TOP_LANGUAGES = { ja: "/", en: "/en", "x-default": "/" };
+
 // RePace の共有画像。TaxSlip は別のサービスなので withImage: false で外す。
 const OG_IMAGE = {
   width: 1200,

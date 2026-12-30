@@ -13,6 +13,7 @@ const ITEMS = [
   { href: "/cockpit", label: "Myコックピット" },
   { href: "/autobpm", label: "AutoBPM" },
   { href: "/#contact", label: "お問い合わせ" },
+  { href: "/en", label: "EN" },
 ];
 
 /** 全ページ共通のナビゲーション。lg 未満ではハンバーガーメニューになる。 */
