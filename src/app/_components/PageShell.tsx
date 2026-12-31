@@ -7,6 +7,7 @@ const BACK_LABEL = {
   hub: "← トップページへ戻る",
   repace: "← RePace のページへ戻る",
   cockpit: "← Myコックピットのページへ戻る",
+  autobpm: "← AutoBPM のページへ戻る",
 };
 
 export function PageShell({
@@ -14,7 +15,7 @@ export function PageShell({
   section = "repace",
 }: {
   children: ReactNode;
-  section?: "hub" | "repace" | "cockpit";
+  section?: "hub" | "repace" | "cockpit" | "autobpm";
 }) {
   return (
     <div className="flex min-h-screen flex-col bg-[#FAFAFA] text-[#2F3437]">
