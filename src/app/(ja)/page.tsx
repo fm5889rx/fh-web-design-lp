@@ -321,7 +321,7 @@ export default function Home() {
             お問い合わせ
           </h2>
           <p className="mb-8 mt-4 text-center text-sm leading-loose text-slate-600">
-            ご相談・ご依頼、TaxSlip の事前案内・招待コードのお問い合わせはこちらから。
+            ご相談・ご依頼、TaxSlip の招待コードのお問い合わせはこちらから。
             メールアドレス <ContactImage kind="mail" /> へ直接メールでも承ります。
           </p>
           <ContactForm />
