@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { APP_URL, O_SHEET_APP_URL, REQUOTE_APP_URL } from "./links";
+import { APP_URL, O_SHEET_APP_URL, DECALFORGE_APP_URL, REQUOTE_APP_URL } from "./links";
 
 const LINK_CLASS = "underline underline-offset-4 hover:text-[#3E7A52]";
 
@@ -11,6 +11,7 @@ const LINKS = {
     { href: "/taxslip", label: "TaxSlip" },
     { href: "/osheet", label: "おまもりシート" },
     { href: "/requote", label: "ReQuote" },
+    { href: DECALFORGE_APP_URL, label: "DecalForge" },
     { href: "/cockpit", label: "Myコックピット" },
     { href: "/autobpm", label: "AutoBPM" },
     { href: "/en", label: "English" },
