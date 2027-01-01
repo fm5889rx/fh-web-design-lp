@@ -5,7 +5,7 @@ import type { ReactNode } from "react";
 import { ContactForm } from "@/app/_components/ContactForm";
 import { ContactImage } from "@/app/_components/ContactImage";
 import { Portfolio } from "@/app/_components/Portfolio";
-import { DESKTOP_PREPARING_LABEL } from "@/app/_components/links";
+import { AUTOBPM_RELEASED, DESKTOP_PREPARING_LABEL } from "@/app/_components/links";
 import { SiteFooter } from "@/app/_components/SiteFooter";
 import { pageMetadata, SITE_NAME, SITE_URL, TOP_LANGUAGES } from "@/app/_components/seo";
 import { TAXSLIP_STATUS_LABEL } from "@/app/_components/taxslip";
@@ -127,7 +127,7 @@ const DESKTOP_APPS: Product[] = [
     category: "曲のテンポを自動で記録するメニューバーアプリ（Mac）",
     description:
       "ミュージックアプリで再生中の曲や、BPM が未設定の曲を解析して、BPM 欄に書き込みます。一括解析や、倍・半分のテンポの手直しにも対応しています。",
-    status: DESKTOP_PREPARING_LABEL,
+    status: AUTOBPM_RELEASED ? "公開中" : DESKTOP_PREPARING_LABEL,
     button: "AutoBPM を見る",
     badgeClass: "bg-indigo-50 text-indigo-900 ring-1 ring-indigo-200",
     accentClass: "border-t-indigo-700",

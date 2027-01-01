@@ -14,6 +14,10 @@ export const COCKPIT_RELEASED: boolean = false;
 export const AUTOBPM_RELEASED: boolean = false;
 export const DESKTOP_PREPARING_LABEL = "公開版を準備中";
 
+// AutoBPM Pro の購入リンク（販売者は Polar）。販売を始めるときに Polar の決済リンクを入れる。
+// 空の間は、料金欄に「販売準備中」と出す。このリポジトリは公開されるので、開始前は URL を書かない。
+export const AUTOBPM_CHECKOUT: string = "";
+
 // Myコックピットのインストーラー（配布用の公開リポジトリ）。版が上がっても変わらないURL。
 const COCKPIT_RELEASE = "https://github.com/fm5889rx/my-cockpit-download/releases/latest/download";
 // ページに表示する版。ダウンロード先は常に最新版なので、版が上がったらここと更新履歴を直す。
@@ -25,7 +29,7 @@ export const COCKPIT_DOWNLOAD = {
 
 // AutoBPM のインストーラー（配布用の公開リポジトリ）。ファイル名に版が入るため、版を上げたらここも直す。
 // 古い版を入れても、アプリの自動アップデートで最新版になる。
-export const AUTOBPM_VERSION = "0.3.0";
+export const AUTOBPM_VERSION = "1.0.0";
 export const AUTOBPM_DOWNLOAD = `https://github.com/fm5889rx/AutoBPM-releases/releases/download/v${AUTOBPM_VERSION}/AutoBPM-${AUTOBPM_VERSION}.pkg`;
 
 // 英語フォームのボット判定（Cloudflare Turnstile）のサイトキー。公開してよい値。

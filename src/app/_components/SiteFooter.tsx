@@ -44,8 +44,10 @@ const LINKS = {
   ],
   autobpm: [
     { href: "/", label: "トップページ" },
-    { href: "/autobpm#data", label: "データの扱い" },
-    { href: "/autobpm#terms", label: "ご利用条件" },
+    { href: "/autobpm#pricing", label: "料金" },
+    { href: "/autobpm/terms", label: "利用規約" },
+    { href: "/autobpm/privacy", label: "プライバシーポリシー" },
+    { href: "/autobpm/tokushoho", label: "特定商取引法に基づく表記" },
     { href: "/#contact", label: "お問い合わせ" },
   ],
   requote: [

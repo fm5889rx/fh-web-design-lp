@@ -3,8 +3,8 @@ import remarkCjkFriendly from "remark-cjk-friendly";
 import remarkGfm from "remark-gfm";
 import { ContactImage } from "./ContactImage";
 
-// ボット対策：本文中の RePace のメールアドレスは画像に差し替えて表示する
-const EMAIL = /repace@fh-web-design\.com/g;
+// ボット対策：本文中の RePace と AutoBPM のメールアドレスは画像に差し替えて表示する
+const EMAIL = /(repace|support)@fh-web-design\.com/g;
 
 const components: Components = {
   h1: ({ children }) => (
@@ -24,7 +24,7 @@ const components: Components = {
   ul: ({ children }) => <ul className="my-2 list-disc pl-5">{children}</ul>,
   ol: ({ children }) => <ol className="my-2 list-decimal pl-5">{children}</ol>,
   hr: () => <hr className="my-6 border-[#A8DAB5]/60" />,
-  img: () => <ContactImage kind="repaceMail" />,
+  img: ({ src }) => <ContactImage kind={String(src).includes("support") ? "supportMail" : "repaceMail"} />,
   table: ({ children }) => (
     <table className="w-full border-collapse overflow-hidden rounded-2xl bg-white ring-1 ring-[#A8DAB5]/60">
       {children}
@@ -49,7 +49,7 @@ export function LegalDocument({ markdown }: { markdown: string }) {
   return (
     <article className="break-words text-sm leading-loose text-[#2F3437]/85">
       <Markdown remarkPlugins={[remarkGfm, remarkCjkFriendly]} components={components}>
-        {markdown.replace(EMAIL, "![メールアドレス](/contact/repace-mail.png)")}
+        {markdown.replace(EMAIL, "![メールアドレス](/contact/$1-mail.png)")}
       </Markdown>
     </article>
   );
