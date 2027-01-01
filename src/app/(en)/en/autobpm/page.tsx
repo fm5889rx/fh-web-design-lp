@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { EnProductPage, type EnProduct } from "@/app/_components/EnProductPage";
-import { AUTOBPM_DOWNLOAD, AUTOBPM_RELEASED, AUTOBPM_VERSION } from "@/app/_components/links";
+import { AUTOBPM_CHECKOUT, AUTOBPM_DOWNLOAD, AUTOBPM_RELEASED, AUTOBPM_VERSION } from "@/app/_components/links";
 import { SITE_NAME } from "@/app/_components/seo";
 
 const TITLE = "AutoBPM | Mac App That Writes BPM Tags to Your Music Library | FH WEB DESIGN";
@@ -30,7 +30,7 @@ const PRODUCT: EnProduct = {
     number: "bg-indigo-50 text-indigo-900",
     button: "bg-indigo-700 hover:bg-indigo-800",
   },
-  status: AUTOBPM_RELEASED ? `Free to download (v${AUTOBPM_VERSION})` : "Public release (v1.0.0) coming soon",
+  status: AUTOBPM_RELEASED ? `Available now (v${AUTOBPM_VERSION})` : "Public release (v1.0.0) coming soon",
   headline: "Song tempo, written to your library automatically.",
   lead: "AutoBPM analyzes the song playing in the Music app and writes the result to its BPM field. It is a Mac app that lives in your menu bar.",
   hero: {
@@ -44,7 +44,7 @@ const PRODUCT: EnProduct = {
     {
       title: "Just listen and BPM gets filled in",
       description:
-        "When the song changes in the Music app, AutoBPM analyzes songs that have no BPM and writes the value. It is saved to the file or library, so it carries over when you sync with your iPhone. You can also analyze all untagged songs in one batch, and pause at any time.",
+        "When the song changes in the Music app, AutoBPM analyzes songs that have no BPM and writes the value. It is saved to the file or library, so it carries over when you sync with your iPhone. You can also analyze all untagged songs in one batch (up to 30 songs in total in the free version), and pause at any time.",
     },
     {
       title: "Genre-aware correction",
@@ -71,7 +71,7 @@ const PRODUCT: EnProduct = {
     {
       title: "Organizing thousands of local tracks",
       description:
-        "For large collections of ripped CDs and downloads that are impractical to tag by hand, batch analysis fills in the empty BPM fields.",
+        "For large collections of ripped CDs and downloads that are impractical to tag by hand, batch analysis in the Pro version fills in the empty BPM fields.",
     },
   ],
   screen: {
@@ -84,14 +84,14 @@ const PRODUCT: EnProduct = {
   demoNote: "Song titles and counts shown are demo data.",
   released: AUTOBPM_RELEASED,
   downloads: [
-    { href: AUTOBPM_DOWNLOAD, icon: "M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.03 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701z", label: "Download for Mac", note: "macOS 14 or later, Intel and Apple silicon (.pkg)" },
+    { href: AUTOBPM_DOWNLOAD, icon: "M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.03 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701z", label: "Download for Mac", note: "macOS 14 or later, Intel and Apple silicon (.pkg, about 2.0 MB)" },
   ],
   install: {
-    intro: "The app is not signed or notarized by Apple, so macOS shows a warning during installation.",
+    intro: "The installer is signed and notarized by Apple.",
     steps: [
       {
         os: "Install",
-        text: "Open the downloaded .pkg and follow the steps to install into Applications. An administrator password is required. If it does not open, go to System Settings → Privacy & Security and choose Open Anyway.",
+        text: "Open the downloaded .pkg and follow the steps to install into Applications. An administrator password is required.",
       },
       {
         os: "First launch",
@@ -105,20 +105,58 @@ const PRODUCT: EnProduct = {
       "It checks for new versions at launch and about once a day. Click Install to update.",
     ],
   },
+  pricing: {
+    plans: [
+      {
+        name: "Free",
+        price: "$0",
+        note: "",
+        paid: false,
+        features: [
+          "Automatic analysis and writing for the song you are playing (unlimited)",
+          "Manual fixes: halve, double, tap and re-analyze (unlimited)",
+          "Start at login",
+          "Batch analysis up to 30 songs in total",
+        ],
+      },
+      {
+        name: "Pro",
+        price: "$9.99",
+        note: "One-time purchase (1,480 yen, tax included, in Japanese yen)",
+        paid: true,
+        features: [
+          "Everything in the free version",
+          "Batch analysis with no song limit",
+          "Batch analysis of a chosen playlist",
+          "Batch overwrite of BPM values that are already set",
+          "Match song volume (review the changes before applying; you can undo them)",
+          "Up to 3 Macs per license",
+        ],
+      },
+    ],
+    checkout: AUTOBPM_CHECKOUT,
+    note: "The Pro version is sold by Polar (Polar Software, Inc.), which also handles payment and issues license keys. Contact us within 14 days of purchase for a full refund. Please read the following before buying.",
+    links: [
+      { href: "/autobpm/terms", label: "Terms of Use" },
+      { href: "/autobpm/privacy", label: "Privacy Policy" },
+      { href: "/autobpm/tokushoho", label: "Commercial transaction notice (refund terms)" },
+    ],
+  },
   data: [
-    "Songs are analyzed on your Mac. Songs and results are never sent to us.",
+    "Songs are analyzed on your Mac. Song information and results are never sent outside.",
     "The BPM value before each change is kept in a history file on your Mac (~/Library/Application Support/AutoBPM/history.csv).",
-    "The only external communication is checking for and downloading new versions (GitHub). You can turn off automatic checks.",
+    "When you match volume in the Pro version, the previous Volume Adjustment values are kept in a file on your Mac (~/Library/Application Support/AutoBPM/volume_originals.json).",
+    "The only external communication is checking for and downloading new versions (GitHub; you can turn off automatic checks) and Pro license activation (Polar).",
+    "License activation sends your license key and the name of your Mac to Polar.",
   ],
   terms: [
-    "The current (early) version is free to use.",
+    "Batch analysis in the free version is limited to 30 songs in total. Beyond that, the Pro version (one-time purchase) is required.",
     "When you play a song, BPM is written automatically to songs that have none (on by default). We recommend backing up your library before trying it.",
     "Results may differ from the actual tempo. Testing with real songs and Macs is still limited.",
     "Streaming tracks and DRM-protected tracks are not supported.",
-    "We are not liable for damage arising from use of this app, except in cases of our willful misconduct or gross negligence.",
-    "Please do not redistribute or modify the installer.",
+    "Match Volume in the Pro version rewrites the Volume Adjustment setting in the Music app. Audio files are not changed. Songs that are not downloaded are not supported.",
   ],
-  changelog: [{ date: "December 28, 2026", text: "v0.3.0: First early version released." }],
+  changelog: [{ date: "Date to be announced", text: "v1.0.0: Public release." }],
 };
 
 export default function Page() {
