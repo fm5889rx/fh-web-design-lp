@@ -5,7 +5,7 @@ import { ContactImage } from "@/app/_components/ContactImage";
 import { EnContactForm } from "@/app/_components/EnContactForm";
 import { EnFooter } from "@/app/_components/EnFooter";
 import { EnNav } from "@/app/_components/EnNav";
-import { TURNSTILE_SITE_KEY } from "@/app/_components/links";
+import { DECALFORGE_APP_URL, TURNSTILE_SITE_KEY } from "@/app/_components/links";
 import { SITE_NAME, TOP_LANGUAGES } from "@/app/_components/seo";
 
 const TITLE = "FH WEB DESIGN | Practical Web & Desktop Apps Built from Real-World Experience";
@@ -46,14 +46,14 @@ const PRODUCTS: Product[] = [
     id: "decalforge",
     name: "DecalForge",
     icon: "/icons/decalforge.svg",
-    badges: ["Coming Soon", "Web App"],
+    badges: ["Available Now", "Web App"],
     subtitle: "Sticker Print Readiness Checker & Vector Converter",
     description:
       "A 100% browser-based preflight and vector conversion tool for custom stickers and decals. Preview how your artwork looks on tinted car glass or dark surfaces, verify real-world DPI, and generate print-ready white ink layers (K100%), cut lines, and clean SVGs—without your images ever leaving your browser.",
-    // 公開したら href: "https://decalforge.fh-web-design.com", button: "Visit DecalForge" にする。
-    button: "Coming Soon",
+    href: DECALFORGE_APP_URL,
+    button: "Visit DecalForge",
     accentClass: "border-t-cyan-500",
-    buttonClass: "",
+    buttonClass: "bg-cyan-800 hover:bg-cyan-900",
   },
   {
     id: "autobpm",

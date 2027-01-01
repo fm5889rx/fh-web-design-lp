@@ -9,6 +9,9 @@ export const O_SHEET_APP_URL = "https://o-sheet.fh-web-design.com";
 export const REQUOTE_APP_URL = "https://requote.fh-web-design.com";
 export const REQUOTE_CONTACT_EMAIL = "requote@fh-web-design.com";
 
+// DecalForge は別サービス（Web アプリ）。専用のLPは設けず、アプリへ直接リンクする。
+export const DECALFORGE_APP_URL = "https://decalforge.fh-web-design.com";
+
 // デスクトップアプリのダウンロードは公開版（v1.x.x）から。公開したら true にし、版と更新履歴も直す。
 export const COCKPIT_RELEASED: boolean = false;
 export const AUTOBPM_RELEASED: boolean = false;
