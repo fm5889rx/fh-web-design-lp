@@ -64,7 +64,7 @@ const PRODUCT: EnProduct = {
   pricing: {
     plans: [
       { name: "Free", price: "$0", note: "", paid: false, features: ["Sticker preview on various surfaces", "DPI and transparency report", "Proof image (PNG)"] },
-      { name: "Pro", price: "$12.99", note: "One-time purchase. $9.99 for the first 50 buyers", paid: true, features: ["Everything in the free version", "Vector data (SVG)", "White plate (K100% PNG / SVG)", "Cut line path (SVG)"] },
+      { name: "Pro", price: "$14.99", note: "One-time purchase. $11.99 for the first 50 buyers", paid: true, features: ["Everything in the free version", "Vector data (SVG)", "White plate (K100% PNG / SVG)", "Cut line path (SVG)"] },
     ],
     checkout: APP,
     note: "Buy inside the app. Payment uses Stripe Managed Payments, with Link (a Stripe company) as merchant of record. Your license key is emailed to you. Full refund for any reason within 14 days. The amount that applies is shown at checkout.",
