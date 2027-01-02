@@ -5,7 +5,7 @@ import { ContactImage } from "@/app/_components/ContactImage";
 import { EnContactForm } from "@/app/_components/EnContactForm";
 import { EnFooter } from "@/app/_components/EnFooter";
 import { EnNav } from "@/app/_components/EnNav";
-import { DECALFORGE_APP_URL, TURNSTILE_SITE_KEY } from "@/app/_components/links";
+import { TURNSTILE_SITE_KEY } from "@/app/_components/links";
 import { SHARE_IMAGE, SITE_NAME, TOP_LANGUAGES } from "@/app/_components/seo";
 
 const TITLE = "FH WEB DESIGN | Practical Web & Desktop Apps Built from Real-World Experience";
@@ -51,8 +51,8 @@ const PRODUCTS: Product[] = [
     subtitle: "Sticker Print Readiness Checker & Vector Converter",
     description:
       "A 100% browser-based preflight and vector conversion tool for custom stickers and decals. Preview how your artwork looks on tinted car glass or dark surfaces, verify real-world DPI, and generate print-ready white ink layers (K100%), cut lines, and clean SVGs—without your images ever leaving your browser.",
-    href: DECALFORGE_APP_URL,
-    button: "Visit DecalForge",
+    href: "/en/decalforge",
+    button: "Learn More",
     accentClass: "border-t-cyan-500",
     buttonClass: "bg-cyan-800 hover:bg-cyan-900",
   },

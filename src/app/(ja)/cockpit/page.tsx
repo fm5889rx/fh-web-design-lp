@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import { ContactImage } from "@/app/_components/ContactImage";
 import { SiteFooter } from "@/app/_components/SiteFooter";
-import { COCKPIT_DOWNLOAD, COCKPIT_RELEASED, COCKPIT_VERSION } from "@/app/_components/links";
+import { COCKPIT_CHECKOUT, COCKPIT_DOWNLOAD, COCKPIT_RELEASED, COCKPIT_VERSION } from "@/app/_components/links";
 import { pageMetadata, SITE_NAME, SITE_URL } from "@/app/_components/seo";
 
 const DESCRIPTION =
@@ -36,7 +37,7 @@ const STRENGTHS = [
   {
     title: "没頭していても気づける",
     description:
-      "予定の10分前に画面の枠が色で知らせ、時刻になると画面が前面に出て、チャイムと読み上げでお知らせします。「×」で閉じても、メニューバー（Windows はタスクトレイ）に常駐して見守ります。",
+      "予定の10分前に画面の枠が色で知らせ、時刻になると画面が前面に出て、チャイムと読み上げでお知らせします。「×」で閉じても、メニューバー（Windows はタスクトレイ）に常駐して見守ります。アイコンにマウスを載せると、次の予定までの残り時間が出ます。Pro版では、完了後にまた知らせるインターバルタイマーや、LINE などへのスマホ通知も使えます。",
   },
   {
     title: "作業の横に置ける小さな表示",
@@ -46,7 +47,7 @@ const STRENGTHS = [
   {
     title: "予定の取り込みと行動の記録",
     description:
-      "Googleカレンダー（Mac ではカレンダーアプリも）から今日の予定を取り込めます。こなした行動は、ワンクリックで RePace に送れます。Mac のカレンダーで「移動時間」を設定した予定は、出発する時刻にお知らせします。",
+      "Googleカレンダー（Mac ではカレンダーアプリも）から今日の予定を取り込めます。予定には終了時刻や所要時間を設定でき、完了したときの記録の初期値になります（カレンダーの終了時刻も取り込みます）。こなした行動は、ワンクリックで RePace に送れます（カレンダーの取り込みは Pro版）。Mac のカレンダーで「移動時間」を設定した予定は、出発する時刻にお知らせします。",
   },
 ];
 
@@ -64,15 +65,12 @@ const USE_CASES = [
   {
     title: "一日の行動の振り返りに",
     description:
-      "こなした行動はワンクリックで RePace に送れます。体調と合わせて、あとから一日の過ごし方を振り返れます。",
+      "こなした行動はワンクリックで RePace に送れます。体調と合わせて、あとから一日の過ごし方を振り返れます。RePaceの画面は日本語のみです。",
   },
 ];
 
-// 新しい順に並べる。
-const CHANGELOG = [
-  { date: "2026年12月27日", text: "v0.10.1 Googleの認証を待っている間に使える「キャンセル」ボタンを追加しました。" },
-  { date: "2026年12月27日", text: "v0.10.0 日本語と英語の表示、自動アップデート、Googleカレンダーへの同期に対応しました。" },
-];
+// 新しい順に並べる。公開日は未定。公開するときに日付を入れる（公開版を出すまで、この欄は表示しない）。
+const CHANGELOG = [{ date: "公開日未定", text: "v1.0.0 公開版を公開しました。" }];
 
 // ダウンロードボタンに表示する OS アイコン（24x24 の SVG パス）
 const APPLE_ICON =
@@ -84,7 +82,7 @@ const DOWNLOADS = [
     href: COCKPIT_DOWNLOAD.mac,
     icon: APPLE_ICON,
     label: "Mac版をダウンロード",
-    note: "Intel・Appleシリコン両対応（.dmg）",
+    note: "Intel・Appleシリコン両対応（.pkg）",
   },
   {
     href: COCKPIT_DOWNLOAD.windows,
@@ -97,7 +95,7 @@ const DOWNLOADS = [
 const INSTALL = [
   {
     os: "Mac",
-    text: "ダウンロードした .dmg を開き、「Myコックピット」を「アプリケーション」へドラッグします。初回の起動で警告が出たら、「システム設定」→「プライバシーとセキュリティ」→「このまま開く」を選びます。",
+    text: "ダウンロードした .pkg を開いて画面の案内に従うと、「アプリケーション」に入ります。初回の起動で警告が出たら、「システム設定」→「プライバシーとセキュリティ」→「このまま開く」を選びます。",
   },
   {
     os: "Windows",
@@ -108,18 +106,51 @@ const INSTALL = [
 const DATA = [
   "予定・行動の記録・設定は、お使いのパソコン内に保存します。当事務所のサーバーには送られません。",
   "RePace のトークン、Googleカレンダーの非公開URL、Google の認証情報は、Mac ではキーチェーン、Windows では資格情報マネージャーに保存します。Mac で新しい版に入れ替えると、キーチェーンへのアクセス確認が出ることがあります。",
-  "外部との通信は、設定した場合の RePace への送信と Googleカレンダーの読み込み・同期、そして新しい版の確認（GitHub）だけです。BGM はブラウザで開きます。",
+  "主な外部との通信は、設定した場合の RePace への送信、Googleカレンダーの読み込み・同期、スマホへの通知（LINE・Telegram・Discord・Slack・ntfy）、Pro版のライセンス認証（Polar）、そして新しい版の確認（GitHub）です。BGM はブラウザで開きます。",
   "Google への同期を接続すると、予定の件名と時刻がご自身の Googleカレンダーに送られます。",
   "アプリを削除しても、設定ファイルや保存したトークン・認証情報が残ることがあります。",
 ];
 
 const TERMS = [
-  "現在の版（初期版）は、無料でご利用いただけます。",
+  "無料版があります。初回の起動から7日間は、すべての機能を利用できます。",
+  "Pro版は1,980円の買い切り（先着50名は1,480円）で、パソコン2台まで登録できます。購入日から14日以内のご連絡で全額を返金します。販売はまだ始めていません。",
   "不具合がある可能性があります。大切な予定は、このアプリだけに頼らないでください。",
   "特に Googleカレンダーへの同期と Windows 版は、実際の環境での動作確認が十分ではありません。",
-  "本アプリの利用により生じた損害について、当事務所に故意または重大な過失がある場合を除き、責任を負いません。",
   "インストーラーの再配布や改変はご遠慮ください。",
   "医療機器ではありません。服薬や介護の判断は、ご自身や専門家の指示に従ってください。",
+];
+
+// 区分は my-cockpit の docs/edition-spec.md に合わせる。
+const PLANS = [
+  {
+    name: "無料版",
+    price: "0円",
+    note: "LINE などへのスマホ通知は、Pro版のみです。",
+    features: [
+      "時間のお知らせ（10分前の枠、前面表示、チャイム、読み上げ、スヌーズ）",
+      "予定の手入力（終了時刻か所要時間（15・30・45・60・90分）も設定可）",
+      "メニューバー（Windows はトレイ）のアイコンで残り時間を表示",
+      "作業タイマーとミニHUD",
+      "行動の記録と RePace への送信",
+      "BGM・動画の登録は3件まで",
+    ],
+  },
+  {
+    name: "Pro版",
+    price: "1,980円",
+    note: "税込・買い切り（先着50名は1,480円）。米ドルでは $12.99（先着50名は $9.99）",
+    features: [
+      "無料版のすべての機能",
+      "インターバルタイマー（完了してから30分・1・2・3時間・任意の分の後に通知。予定のお知らせ画面からも選べます）",
+      "Mac のカレンダーの取り込みと移動時間の通知（Mac）",
+      "Googleカレンダーの取り込みと同期",
+      "音楽・動画の自動一時停止と再開",
+      "LINE・Telegram・Discord・Slack・ntfy への通知（起動中でスリープしていないときに送信。LINE はご自身の公式アカウントが必要で、日本の無料枠は月200通）",
+      "「ミュージック」（Windows は iTunes）の操作と曲名表示",
+      "BGM・動画の登録は6件まで",
+      "1つのライセンスでパソコン2台まで",
+    ],
+  },
 ];
 
 const H2 = "text-center text-xl font-semibold tracking-wide sm:text-2xl";
@@ -165,7 +196,7 @@ export default function CockpitPage() {
         <div className="mx-auto grid max-w-6xl items-center gap-12 md:grid-cols-2">
           <div className="flex flex-col items-center text-center md:items-start md:text-left">
             <p className="rounded-full bg-white px-4 py-1 text-xs font-semibold tabular-nums text-teal-900 ring-1 ring-teal-200">
-              {COCKPIT_RELEASED ? `無料公開中（v${COCKPIT_VERSION}）` : "公開版（v1.0.0）を準備中"}
+              {COCKPIT_RELEASED ? `公開中（v${COCKPIT_VERSION}）` : "公開版（v1.0.0）を準備中"}
             </p>
             <div className="mt-6 flex items-center gap-4">
               <Image src="/icons/cockpit.png" alt="" width={64} height={64} priority className="h-16 w-16" />
@@ -253,6 +284,49 @@ export default function CockpitPage() {
           </p>
         </section>
 
+        <section id="pricing" aria-labelledby="pricing-heading" className="mx-auto max-w-3xl scroll-mt-20 pb-16">
+          <h2 id="pricing-heading" className={H2}>
+            料金
+          </h2>
+          <ul className="mt-10 grid gap-6 sm:grid-cols-2">
+            {PLANS.map(({ name, price, note, features }) => (
+              <li key={name} className="flex flex-col rounded-2xl border border-slate-200 bg-white p-7 shadow-sm">
+                <h3 className="text-base font-semibold">{name}</h3>
+                <p className="mt-3 text-3xl font-semibold tabular-nums text-teal-800">{price}</p>
+                <p className="mt-1 min-h-10 text-xs leading-relaxed text-slate-500">{note}</p>
+                <ul className="mt-5 flex-1 list-disc space-y-2 pl-5 text-sm leading-loose text-slate-600">
+                  {features.map((feature) => (
+                    <li key={feature}>{feature}</li>
+                  ))}
+                </ul>
+                {name === "Pro版" &&
+                  (COCKPIT_CHECKOUT ? (
+                    <a
+                      href={COCKPIT_CHECKOUT}
+                      className="mt-6 rounded-full bg-teal-700 px-6 py-3 text-center text-sm font-semibold text-white transition-colors hover:bg-teal-800"
+                    >
+                      Pro版を購入する
+                    </a>
+                  ) : (
+                    <p className="mt-6 rounded-full bg-slate-100 px-6 py-3 text-center text-sm font-semibold text-slate-500">
+                      販売準備中
+                    </p>
+                  ))}
+              </li>
+            ))}
+          </ul>
+          <p className="mt-6 text-sm leading-loose text-slate-600">
+            初回の起動から7日間は、すべての機能を利用できます。期間が終わると自動で無料版になり、自動で料金がかかることはありません。
+          </p>
+          <p className="mt-3 text-sm leading-loose text-slate-600">
+            Pro版の販売は Polar（Polar Software, Inc.）が行い、決済とライセンスキーの発行も Polar を通じて行います。購入日から14日以内のご連絡で全額を返金します。ご購入の前に、
+            <Link href="/cockpit/terms" className="underline underline-offset-4">利用規約</Link>、
+            <Link href="/cockpit/privacy" className="underline underline-offset-4">プライバシーポリシー</Link>、
+            <Link href="/cockpit/tokushoho" className="underline underline-offset-4">特定商取引法に基づく表記</Link>
+            をご確認ください。お問い合わせは <ContactImage kind="supportMail" /> まで。
+          </p>
+        </section>
+
         {COCKPIT_RELEASED && (
           <section aria-labelledby="install-heading" className="mx-auto max-w-3xl pb-16">
             <h2 id="install-heading" className={H2}>
@@ -302,6 +376,16 @@ export default function CockpitPage() {
               <p className="mt-4 text-sm">
                 <Link href="/cockpit/privacy" className="font-medium text-teal-800 underline underline-offset-4">
                   Myコックピットのプライバシーポリシー →
+                </Link>
+              </p>
+            )}
+            {id === "terms" && (
+              <p className="mt-4 flex flex-col gap-2 text-sm">
+                <Link href="/cockpit/terms" className="font-medium text-teal-800 underline underline-offset-4">
+                  Myコックピットの利用規約 →
+                </Link>
+                <Link href="/cockpit/tokushoho" className="font-medium text-teal-800 underline underline-offset-4">
+                  特定商取引法に基づく表記 →
                 </Link>
               </p>
             )}
