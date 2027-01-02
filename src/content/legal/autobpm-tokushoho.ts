@@ -14,7 +14,7 @@ export const AUTOBPM_TOKUSHOHO_MARKDOWN = `# 特定商取引法に基づく表�
 | | ※お電話でのお問い合わせは受け付けておりません。下記メールアドレスよりご連絡ください。 |
 | **メールアドレス** | support@fh-web-design.com |
 | **販売URL** | https://fh-web-design.com/autobpm#pricing |
-| **販売価格** | AutoBPM Pro：**1,480円（税込）**、米ドルでは $9.99（買い切り） |
+| **販売価格** | AutoBPM Pro：**1,480円（税込）**、米ドルでは $11.99（買い切り） |
 | **商品代金以外の必要料金** | インターネット接続料金と通信料金はお客様のご負担となります。 |
 | **お支払い方法** | Polar の決済画面に表示される方法（クレジットカードなど） |
 | **お支払い時期** | ご購入の手続き時にお支払いが確定します。 |
@@ -43,7 +43,7 @@ If the Japanese and English versions differ, the Japanese version prevails.
 | | We do not accept inquiries by phone. Please use the email address below. |
 | **Email** | support@fh-web-design.com |
 | **Sales URL** | https://fh-web-design.com/autobpm#pricing |
-| **Price** | AutoBPM Pro: **¥1,480 (tax included)**, or $9.99 in US dollars (one-time purchase) |
+| **Price** | AutoBPM Pro: **¥1,480 (tax included)**, or $11.99 in US dollars (one-time purchase) |
 | **Other charges** | Internet connection and communication fees are borne by the customer. |
 | **Payment methods** | Methods shown on Polar's checkout page (credit card, etc.) |
 | **Payment timing** | Payment is confirmed when you complete the purchase. |
