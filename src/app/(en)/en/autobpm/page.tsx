@@ -122,7 +122,7 @@ const PRODUCT: EnProduct = {
       {
         name: "Pro",
         price: "$11.99",
-        note: "One-time purchase (1,480 yen, tax included, in Japanese yen)",
+        note: "One-time purchase",
         paid: true,
         features: [
           "Everything in the free version",
