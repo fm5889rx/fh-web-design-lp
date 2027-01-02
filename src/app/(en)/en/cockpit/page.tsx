@@ -45,7 +45,7 @@ const PRODUCT: EnProduct = {
     {
       title: "Noticeable even when you are absorbed",
       description:
-        "Ten minutes before an appointment the screen border changes color. At the time, the window comes to the front with a chime and a spoken alert. Closing it with × keeps it running in the menu bar (system tray on Windows). With Pro, you can also get an interval timer and notifications on your phone, such as via LINE.",
+        "Ten minutes before an appointment the screen border changes color. At the time, the window comes to the front with a chime and a spoken alert. You can turn off the 10-minute reminder for each appointment with the bell button. Closing it with × keeps it running in the menu bar (system tray on Windows). With Pro, you can also get an interval timer and notifications on your phone, such as via LINE.",
     },
     {
       title: "A small display beside your work",
@@ -115,7 +115,7 @@ const PRODUCT: EnProduct = {
         note: "Phone notifications are Pro only.",
         paid: false,
         features: [
-          "Time alerts (border 10 minutes before, window to the front, chime, spoken alert, snooze)",
+          "Time alerts (border 10 minutes before, window to the front, chime, spoken alert, snooze; the 10-minute reminder can be turned off per appointment)",
           "Add appointments by hand, with an end time or duration",
           "Time remaining from the menu bar (tray on Windows) icon",
           "Work timer and mini view",
