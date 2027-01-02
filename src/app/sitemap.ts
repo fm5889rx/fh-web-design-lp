@@ -6,7 +6,17 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: "https://fh-web-design.com/en/cockpit", changeFrequency: "monthly", priority: 0.7 },
     { url: "https://fh-web-design.com/en", changeFrequency: "monthly", priority: 0.9 },
     { url: "https://fh-web-design.com/en/privacy", changeFrequency: "yearly", priority: 0.3 },
-    ...["terms", "tokushoho", "privacy/contact", "cockpit/privacy"].map((path) => ({
+    ...[
+      "terms",
+      "tokushoho",
+      "privacy/contact",
+      "cockpit/privacy",
+      "cockpit/terms",
+      "cockpit/tokushoho",
+      "autobpm/terms",
+      "autobpm/privacy",
+      "autobpm/tokushoho",
+    ].map((path) => ({
       url: `https://fh-web-design.com/${path}`,
       changeFrequency: "yearly" as const,
       priority: 0.3,

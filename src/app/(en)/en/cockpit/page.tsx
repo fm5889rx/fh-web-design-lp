@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { EnProductPage, type EnProduct } from "@/app/_components/EnProductPage";
 import { COCKPIT_DOWNLOAD, COCKPIT_RELEASED, COCKPIT_VERSION } from "@/app/_components/links";
-import { SITE_NAME } from "@/app/_components/seo";
+import { SHARE_IMAGE, SITE_NAME } from "@/app/_components/seo";
 
 const TITLE = "My Cockpit | Desktop App So You Never Miss Your Next Appointment | FH WEB DESIGN";
 const DESCRIPTION =
@@ -11,8 +11,8 @@ export const metadata: Metadata = {
   title: TITLE,
   description: DESCRIPTION,
   alternates: { canonical: "/en/cockpit", languages: { ja: "/cockpit", en: "/en/cockpit", "x-default": "/cockpit" } },
-  openGraph: { type: "website", locale: "en_US", url: "/en/cockpit", siteName: SITE_NAME, title: TITLE, description: DESCRIPTION },
-  twitter: { card: "summary", title: TITLE, description: DESCRIPTION },
+  openGraph: { type: "website", locale: "en_US", url: "/en/cockpit", siteName: SITE_NAME, title: TITLE, description: DESCRIPTION, images: [SHARE_IMAGE] },
+  twitter: { card: "summary_large_image", title: TITLE, description: DESCRIPTION, images: [SHARE_IMAGE] },
 };
 
 const PRODUCT: EnProduct = {

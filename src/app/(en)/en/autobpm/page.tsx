@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { EnProductPage, type EnProduct } from "@/app/_components/EnProductPage";
 import { AUTOBPM_CHECKOUT, AUTOBPM_DOWNLOAD, AUTOBPM_RELEASED, AUTOBPM_VERSION } from "@/app/_components/links";
-import { SITE_NAME } from "@/app/_components/seo";
+import { SHARE_IMAGE, SITE_NAME } from "@/app/_components/seo";
 
 const TITLE = "AutoBPM | Mac App That Writes BPM Tags to Your Music Library | FH WEB DESIGN";
 const DESCRIPTION =
@@ -11,8 +11,8 @@ export const metadata: Metadata = {
   title: TITLE,
   description: DESCRIPTION,
   alternates: { canonical: "/en/autobpm", languages: { ja: "/autobpm", en: "/en/autobpm", "x-default": "/autobpm" } },
-  openGraph: { type: "website", locale: "en_US", url: "/en/autobpm", siteName: SITE_NAME, title: TITLE, description: DESCRIPTION },
-  twitter: { card: "summary", title: TITLE, description: DESCRIPTION },
+  openGraph: { type: "website", locale: "en_US", url: "/en/autobpm", siteName: SITE_NAME, title: TITLE, description: DESCRIPTION, images: [SHARE_IMAGE] },
+  twitter: { card: "summary_large_image", title: TITLE, description: DESCRIPTION, images: [SHARE_IMAGE] },
 };
 
 const PRODUCT: EnProduct = {

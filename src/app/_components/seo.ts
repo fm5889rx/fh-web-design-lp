@@ -6,7 +6,10 @@ export const SITE_NAME = "FH WEB DESIGN";
 // トップページの言語違い（hreflang）。
 export const TOP_LANGUAGES = { ja: "/", en: "/en", "x-default": "/" };
 
-// RePace の共有画像。TaxSlip は別のサービスなので withImage: false で外す。
+// 屋号のロゴの共有画像。RePace の共有画像を使わないページ（と英語ページ）で使う。
+export const SHARE_IMAGE = { url: "/share.png", width: 1200, height: 630, alt: "FH WEB DESIGN" };
+
+// RePace の共有画像。TaxSlip などは別のサービスなので withImage: false で屋号の画像にする。
 const OG_IMAGE = {
   width: 1200,
   height: 630,
@@ -31,13 +34,13 @@ export function pageMetadata(
       siteName: SITE_NAME,
       title,
       description,
-      images: withImage ? [{ ...OG_IMAGE, url: "/opengraph-image.png" }] : [],
+      images: withImage ? [{ ...OG_IMAGE, url: "/opengraph-image.png" }] : [SHARE_IMAGE],
     },
     twitter: {
-      card: withImage ? "summary_large_image" : "summary",
+      card: "summary_large_image",
       title,
       description,
-      images: withImage ? [{ ...OG_IMAGE, url: "/twitter-image.png" }] : [],
+      images: withImage ? [{ ...OG_IMAGE, url: "/twitter-image.png" }] : [SHARE_IMAGE],
     },
   };
 }
