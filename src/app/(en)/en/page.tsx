@@ -6,7 +6,7 @@ import { EnContactForm } from "@/app/_components/EnContactForm";
 import { EnFooter } from "@/app/_components/EnFooter";
 import { EnNav } from "@/app/_components/EnNav";
 import { DECALFORGE_APP_URL, TURNSTILE_SITE_KEY } from "@/app/_components/links";
-import { SITE_NAME, TOP_LANGUAGES } from "@/app/_components/seo";
+import { SHARE_IMAGE, SITE_NAME, TOP_LANGUAGES } from "@/app/_components/seo";
 
 const TITLE = "FH WEB DESIGN | Practical Web & Desktop Apps Built from Real-World Experience";
 const DESCRIPTION =
@@ -23,8 +23,9 @@ export const metadata: Metadata = {
     siteName: SITE_NAME,
     title: TITLE,
     description: DESCRIPTION,
+  images: [SHARE_IMAGE],
   },
-  twitter: { card: "summary", title: TITLE, description: DESCRIPTION },
+  twitter: { card: "summary_large_image", title: TITLE, description: DESCRIPTION, images: [SHARE_IMAGE] },
 };
 
 type Product = {
