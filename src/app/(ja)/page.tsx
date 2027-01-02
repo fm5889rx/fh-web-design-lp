@@ -5,7 +5,7 @@ import type { ReactNode } from "react";
 import { ContactForm } from "@/app/_components/ContactForm";
 import { ContactImage } from "@/app/_components/ContactImage";
 import { Portfolio } from "@/app/_components/Portfolio";
-import { AUTOBPM_RELEASED, DECALFORGE_APP_URL, DESKTOP_PREPARING_LABEL } from "@/app/_components/links";
+import { AUTOBPM_RELEASED, DESKTOP_PREPARING_LABEL } from "@/app/_components/links";
 import { SiteFooter } from "@/app/_components/SiteFooter";
 import { pageMetadata, SITE_NAME, SITE_URL, TOP_LANGUAGES } from "@/app/_components/seo";
 import { TAXSLIP_STATUS_LABEL } from "@/app/_components/taxslip";
@@ -104,14 +104,14 @@ const PRODUCTS: Product[] = [
     buttonClass: "bg-teal-800 hover:bg-teal-900",
   },
   {
-    href: DECALFORGE_APP_URL,
+    href: "/decalforge",
     icon: "/icons/decalforge.svg",
     name: "DecalForge",
     category: "ステッカー入稿データ作成＆仕上がりチェッカー",
     description:
       "ステッカーやデカールの画像を、入稿できるデータに整えるWebアプリです。色の濃いガラスや面に貼ったときの見え方と実寸での解像度を確かめ、白版（K100%）・カットライン・SVGを書き出せます。画像の処理はブラウザ内で完結し、画像を外部に送りません。",
     status: "公開中",
-    button: "DecalForge を開く",
+    button: "DecalForge を見る",
     badgeClass: "bg-cyan-50 text-cyan-900 ring-1 ring-cyan-200",
     accentClass: "border-t-cyan-500",
     buttonClass: "bg-cyan-800 hover:bg-cyan-900",

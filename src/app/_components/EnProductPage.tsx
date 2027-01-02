@@ -43,7 +43,8 @@ export type EnProduct = {
   // 公開版を出すまでは released を false にし、ダウンロード・インストール方法・更新履歴を出さない。
   released: boolean;
   downloads: Download[];
-  install: { intro: string; steps: { os: string; text: string }[]; notes: string[] };
+  // Web アプリは install と changelog を省く。
+  install?: { intro: string; steps: { os: string; text: string }[]; notes: string[] };
   // 料金欄。checkout が空の間は、有料プランに「Not on sale yet」と出す。
   pricing?: {
     plans: { name: string; price: string; note: string; features: string[]; paid: boolean }[];
@@ -54,7 +55,7 @@ export type EnProduct = {
   data: string[];
   dataLink?: { href: string; label: string };
   terms: string[];
-  changelog: { date: string; text: string }[];
+  changelog?: { date: string; text: string }[];
 };
 
 const H2 = "text-center text-xl font-semibold tracking-wide sm:text-2xl";
@@ -193,7 +194,7 @@ export function EnProductPage({ product: p }: { product: EnProduct }) {
           <h2 id="screens-heading" className={H2}>
             Screenshots
           </h2>
-          <figure className="mx-auto mt-8 max-w-[340px]">
+          <figure className={`mx-auto mt-8 ${p.screen.width >= 1600 ? "" : "max-w-[340px]"}`}>
             <Image
               src={p.screen.src}
               alt={p.screen.alt}
@@ -251,7 +252,7 @@ export function EnProductPage({ product: p }: { product: EnProduct }) {
           </section>
         )}
 
-        {p.released && (
+        {p.released && p.install && (
           <section aria-labelledby="install-heading" className="mx-auto max-w-3xl pb-16">
             <h2 id="install-heading" className={H2}>
               Installation
@@ -276,7 +277,7 @@ export function EnProductPage({ product: p }: { product: EnProduct }) {
         <List id="data" title="Your data" items={p.data} link={p.dataLink} />
         <List id="terms" title="Terms of use" items={p.terms} />
 
-        {p.released && (
+        {p.released && p.changelog && (
           <section aria-labelledby="changelog-heading" className="mx-auto max-w-3xl pb-16">
             <h2 id="changelog-heading" className={H2}>
               Changelog

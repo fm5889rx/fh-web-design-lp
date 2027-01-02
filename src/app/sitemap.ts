@@ -3,6 +3,8 @@ import type { MetadataRoute } from "next";
 export default function sitemap(): MetadataRoute.Sitemap {
   return [
     { url: "https://fh-web-design.com/en/autobpm", changeFrequency: "monthly", priority: 0.7 },
+    { url: "https://fh-web-design.com/decalforge", changeFrequency: "monthly", priority: 0.8 },
+    { url: "https://fh-web-design.com/en/decalforge", changeFrequency: "monthly", priority: 0.7 },
     { url: "https://fh-web-design.com/en/cockpit", changeFrequency: "monthly", priority: 0.7 },
     { url: "https://fh-web-design.com/en", changeFrequency: "monthly", priority: 0.9 },
     { url: "https://fh-web-design.com/en/privacy", changeFrequency: "yearly", priority: 0.3 },

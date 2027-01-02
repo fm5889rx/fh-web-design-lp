@@ -11,7 +11,7 @@ const LINKS = {
     { href: "/taxslip", label: "TaxSlip" },
     { href: "/osheet", label: "おまもりシート" },
     { href: "/requote", label: "ReQuote" },
-    { href: DECALFORGE_APP_URL, label: "DecalForge" },
+    { href: "/decalforge", label: "DecalForge" },
     { href: "/cockpit", label: "Myコックピット" },
     { href: "/autobpm", label: "AutoBPM" },
     { href: "/en", label: "English" },
@@ -38,9 +38,10 @@ const LINKS = {
   ],
   cockpit: [
     { href: "/", label: "トップページ" },
-    { href: "/cockpit#data", label: "データの扱い" },
-    { href: "/cockpit#terms", label: "ご利用条件" },
+    { href: "/cockpit#pricing", label: "料金" },
+    { href: "/cockpit/terms", label: "利用規約" },
     { href: "/cockpit/privacy", label: "プライバシーポリシー" },
+    { href: "/cockpit/tokushoho", label: "特定商取引法に基づく表記" },
     { href: "/#contact", label: "お問い合わせ" },
   ],
   autobpm: [
@@ -49,6 +50,15 @@ const LINKS = {
     { href: "/autobpm/terms", label: "利用規約" },
     { href: "/autobpm/privacy", label: "プライバシーポリシー" },
     { href: "/autobpm/tokushoho", label: "特定商取引法に基づく表記" },
+    { href: "/#contact", label: "お問い合わせ" },
+  ],
+  // 規約類はアプリ側（別ドメイン）にある。
+  decalforge: [
+    { href: "/", label: "トップページ" },
+    { href: DECALFORGE_APP_URL, label: "DecalForge を開く" },
+    { href: `${DECALFORGE_APP_URL}/legal/terms`, label: "利用規約" },
+    { href: `${DECALFORGE_APP_URL}/legal/privacy`, label: "プライバシーポリシー" },
+    { href: `${DECALFORGE_APP_URL}/legal/tokushoho`, label: "特定商取引法に基づく表記" },
     { href: "/#contact", label: "お問い合わせ" },
   ],
   requote: [

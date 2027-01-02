@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 import { useState } from "react";
 
 // 英語版があるページでは、EN の行き先を対応するページにする。
-const EN_PAGES: Record<string, string> = { "/autobpm": "/en/autobpm", "/cockpit": "/en/cockpit" };
+const EN_PAGES: Record<string, string> = { "/autobpm": "/en/autobpm", "/cockpit": "/en/cockpit", "/decalforge": "/en/decalforge" };
 
 const ITEMS = [
   { href: "/", label: "トップ" },
@@ -13,6 +13,7 @@ const ITEMS = [
   { href: "/taxslip", label: "TaxSlip" },
   { href: "/osheet", label: "おまもりシート" },
   { href: "/requote", label: "ReQuote" },
+  { href: "/decalforge", label: "DecalForge" },
   { href: "/cockpit", label: "Myコックピット" },
   { href: "/autobpm", label: "AutoBPM" },
   { href: "/#contact", label: "お問い合わせ" },
@@ -59,7 +60,7 @@ export function SiteNav() {
           FH <span className="font-semibold">WEB DESIGN</span>
         </Link>
         <nav aria-label="メイン" className="hidden lg:block">
-          <ul className="flex items-center gap-1">{links("block whitespace-nowrap px-2 py-2 xl:px-4")}</ul>
+          <ul className="flex items-center gap-1">{links("block whitespace-nowrap px-1.5 py-2 xl:px-3")}</ul>
         </nav>
         <button
           type="button"

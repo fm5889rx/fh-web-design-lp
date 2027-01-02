@@ -21,6 +21,10 @@ export const DESKTOP_PREPARING_LABEL = "公開版を準備中";
 // 空の間は、料金欄に「販売準備中」と出す。このリポジトリは公開されるので、開始前は URL を書かない。
 export const AUTOBPM_CHECKOUT: string = "";
 
+// Myコックピット Pro の購入リンク（販売者は Polar）。空の間は料金欄に「販売準備中」と出す。
+// このリポジトリは公開されるので、販売を始めるまで URL を書かない。
+export const COCKPIT_CHECKOUT: string = "";
+
 // Myコックピットのインストーラー（配布用の公開リポジトリ）。版が上がっても変わらないURL。
 const COCKPIT_RELEASE = "https://github.com/fm5889rx/my-cockpit-download/releases/latest/download";
 // ページに表示する版。ダウンロード先は常に最新版なので、版が上がったらここと更新履歴を直す。
